@@ -1,0 +1,36 @@
+<app-cabecario Titulo="Utilizador" labelButton="Novo" (sendDataToParent) = "onAdd()"  (Texto)="applyFilter($event)"  ></app-cabecario>
+
+
+<table class="content-table">
+  <thead>
+      <tr>
+
+          <th scope="col">Utilizador</th>
+          <th scope="col">Perfil de Acesso</th>
+          <th scope="col">Opções</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr *ngFor="let alu of user | slice: (page-1) * pageSize : page * pageSize ">
+          <td scope="row">{{alu.Utilizador}}</td>
+          <td> {{ alu.PerfilNavigation.NivelDescricao}} </td>
+
+          <td>
+
+              <button type="button" name="" id="" class="btn
+                  btn-warning btn-sm mr-2" (click)="onEdit(alu)" title="Alterar Perfil" > <i class="fas fa-edit"></i></button>
+              <!-- <button type="button" name="" id="" class="btn btn-dark
+                  btn-sm" title="Apagar Perfil" (click)="onDelete(alu.NivelCodigo)"> <i class="fas fa-trash"></i></button> -->
+          </td>
+      </tr>
+  </tbody>
+</table>
+<div class="d-flex justify-content-between p-2">
+    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [maxSize]="15" [collectionSize]="user.length"></ngb-pagination>
+    <select class="custom-select" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="lista()">
+        <option [ngValue]="5">5 items por pagina</option>
+        <option [ngValue]="10">10 items por pagina</option>
+        <option [ngValue]="20">20 items por pagina</option>
+    </select>
+</div>
+

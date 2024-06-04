@@ -1,0 +1,43 @@
+<br>
+<div class="col-md-12">
+  <h4 class="espaco titulo"><mat-icon>location_city</mat-icon>Gestão de Acessos</h4>
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a >você esta em: Gestão de Acessos</a></li>
+      <li class="breadcrumb-item active">Gestão de Acessos</li>
+    </ol>
+</div>
+
+<form [formGroup]="AcessoForm" (ngSubmit)="Submit()">
+  <div class="modal-body">
+      <div class="row">
+<div class="col-md-12">
+  <mat-form-field appearance="outline" >
+      <mat-label>Perfil</mat-label>
+      <mat-select  name="Perfil"  formControlName="Perfil">
+        <mat-option *ngFor="let s of perfil" [value]="s.NivelCodigo">
+          {{s.NivelDescricao}}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="AcessoForm.get('Perfil')?.hasError('required')">Perfil é obrigatório</mat-error>
+    </mat-form-field>
+    <hr>
+</div>
+
+<!-- <input type="checkbox" [(ngModel)]="isMasterSel" name="list_name" value="h1" (change)="checkUncheckAll()"/>  <strong>Select All</strong>
+ -->
+<!-- <div><hr></div> -->
+<div *ngFor="let ac of acesso; let i=index">
+  <input type="checkbox" formArrayName="Acessos" [value]="ac.IdMednu" [checked]="ac.check" (change)="onCheckboxChange(ac.IdMenu,$event)"
+     />  <!-- (change)="onCheckboxChange($event)"  type="submit"-->
+  {{ ac.Nome}}
+</div>
+<br>
+
+<div><hr></div>
+<div class="col-md-6">
+  <button mat-raised-button class="btn btn-success" [disabled]="!AcessoForm.valid" >Gravar</button>
+</div>
+
+</div>
+</div>
+</form>

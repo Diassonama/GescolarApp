@@ -1,0 +1,10 @@
+{
+  "/api/*": {
+    "target": "http://www.intranet.recibo.local",
+    "secure": false,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

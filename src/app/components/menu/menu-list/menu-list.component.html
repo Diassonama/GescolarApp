@@ -1,0 +1,51 @@
+<app-cabecario Titulo="Menu" labelButton="Novo" (sendDataToParent) = "onAdd()"  (Texto)="applyFilter($event)"  ></app-cabecario>
+
+
+<table class="content-table">
+  <thead>
+      <tr>
+          <th scope="col">#</th>
+          <th scope="col">Nome</th>
+          <th scope="col">Path</th>
+          <th scope="col">PreIcon</th>
+          <th scope="col">ProIcon</th>
+          <th scope="col">Opções</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr *ngFor="let alu of menu | slice: (page-1) * pageSize : page * pageSize ">
+<!--        ;  slice: (page-1) * pageSize : page * pageSize             <th scope="row">
+              <div class="form-check form-check-inline">
+                  <label class="form-check-label">
+                  <input class="form-check-input" type="checkbox"  [checked]="getIndexOf(employee) > -1"  (change)="onChecked(employee, $event)">
+              </label>
+              </div>
+          </th> -->
+          <td scope="row">{{alu.IdMenu}}</td>
+          <td> {{ alu.Nome}} </td>
+          <td> {{alu.Path}}</td>
+          <td>{{alu.PreIcon}}</td>
+          <td>{{alu.PostIcon}}</td>
+
+
+          <td>
+
+              <!--  <button type="button" name="" id="" data-toggle="tooltip" data-placement="top" title="Matricular Aluno" class="btn
+              btn-success btn-sm mr-2" (click)="onAddMatricula(alu.Aluno)" > <i class="fas fa-id-card"></i></button>
+              <button type="button" name="" id="" class="btn
+                  btn-primary btn-sm mr-2" [routerLink]="'/Home/' + alu.IdMatricula" title="Pagamentos"   > <i class="fas fa-money-check-alt"></i></button> -->
+              <button type="button" name="" id="" class="btn
+                  btn-warning btn-sm mr-2" (click)="onEdit(alu)" title="Alterar menu" > <i class="fas fa-edit"></i></button>
+              <button type="button" name="" id="" class="btn btn-dark btn-sm" (click)="delete(alu.IdMenu)" title="Apagar menu"> <i class="fas fa-trash"></i></button>
+          </td>
+      </tr>
+  </tbody>
+</table>
+<div class="d-flex justify-content-between p-2">
+    <ngb-pagination [(page)]="page" [pageSize]="pageSize" [maxSize]="15" [collectionSize]="menu.length"></ngb-pagination>
+    <select class="custom-select" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="lista()">
+        <option [ngValue]="5">5 items por pagina</option>
+        <option [ngValue]="10">10 items por pagina</option>
+        <option [ngValue]="20">20 items por pagina</option>
+    </select>
+</div>

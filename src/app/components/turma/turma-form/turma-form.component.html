@@ -1,0 +1,166 @@
+<div class="modal-header">
+    <h2 class="modal-title" id="modal-basic-title">Registrar Turma</h2>
+    <button type="button" class="close" aria-label="Close" (click)="activeModal.dismiss('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+</div>
+
+
+
+
+<!-- <hr> -->
+
+<form [formGroup]="TurmaForm" (ngSubmit)="isReadOnly ? onUpdate() :onSubmit()">
+    <div class="modal-body">
+        <div class="row">
+
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" >
+                  <mat-label>Turma</mat-label>
+                  <input matInput formControlName="Turma1" maxlength="50" />
+                  <mat-icon matSuffix class="secondary-text" >account_circle</mat-icon >
+                  <mat-error *ngIf="TurmaForm.get('Turma1')?.hasError('required')"> Turma é obrigatório. </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Ano Lectivo</mat-label>
+                    <input matInput formControlName="Ano" maxlength="4" />
+                    <mat-icon matSuffix class="secondary-text" >numbers</mat-icon >
+                    <mat-error *ngIf="TurmaForm.get('Ano')?.hasError('required')"> Ano Lectivo é obrigatório. </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Nº Max de Aluno</mat-label>
+                    <input matInput formControlName="NumMaximoAluno" maxlength="50" max="3"/>
+                    <mat-icon matSuffix class="secondary-text" >numbers</mat-icon >
+                    <mat-error *ngIf="TurmaForm.get('NumMaximoAluno')?.hasError('required')"> Número maximo de aluno é obrigatório. </mat-error>
+                </mat-form-field>
+              </div>
+            <div class="col-md-6">
+              <mat-form-field appearance="outline" >
+                  <mat-label>Classe</mat-label>
+                  <mat-select  name="IdClasse"  formControlName="IdClasse">
+                    <mat-option *ngFor="let s of classe | async" [value]="s.IdClasse">
+                      {{s.Classe}}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="TurmaForm.get('IdClasse')?.hasError('required')">Classe é obrigatório</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Coordenador de Turma</mat-label>
+                    <mat-select  name="Func"  formControlName="Coordenador">
+                      <mat-option *ngFor="let s of dadosPessoais" [value]="s.IdFuncionario">
+                        {{s.Nome}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="TurmaForm.get('Coordenador')?.hasError('required')">Coordenador é obrigatório</mat-error>
+                  </mat-form-field>
+              </div>
+             <div class="col-md-6">
+              <mat-form-field appearance="outline" >
+                  <mat-label>Turno</mat-label>
+                  <mat-select  name="Turno"  formControlName="Turno">
+                    <mat-option *ngFor="let T of turno " [value]="T.codigo">
+                      {{T.descricao}}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="TurmaForm.get('Turno')?.hasError('required')">Genero é obrigatório</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Sala</mat-label>
+                    <input matInput formControlName="Sala" maxlength="50" />
+                    <mat-icon matSuffix class="secondary-text" >numbers</mat-icon >
+                    <mat-error *ngIf="TurmaForm.get('Sala')?.hasError('required')"> Sala é obrigatório. </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Valor da Matricula</mat-label>
+                    <input matInput formControlName="ValorMatricula" maxlength="50" type="number" />
+                    <mat-icon matSuffix class="secondary-text" >money</mat-icon >
+                    <mat-error *ngIf="TurmaForm.get('ValorMatricula')?.hasError('required')"> Valor da Matricula é obrigatório. </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Valor Confirmação</mat-label>
+                    <input matInput formControlName="ValorReconfirmacao" maxlength="50" type="number" />
+                    <mat-icon matSuffix class="secondary-text" >money</mat-icon >
+                    <mat-error *ngIf="TurmaForm.get('ValorReconfirmacao')?.hasError('required')"> Valor da Confirmação é obrigatório. </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <mat-form-field appearance="outline" >
+                    <mat-label>Propina Mensal</mat-label>
+                    <input matInput formControlName="ValorPropina" maxlength="50" type="number" />
+                    <mat-icon matSuffix class="secondary-text" >money</mat-icon >
+                    <mat-error *ngIf="TurmaForm.get('ValorPropina')?.hasError('required')"> Propina mensal é obrigatório. </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                Conselho de Notas
+              </div>
+              <!-- <div class="col-md-12">
+                <ng-multiselect-dropdown [placeholder]="'Juri'" formControlName="Juri"
+                  [settings]="dropdownSettings" [data]="dadosPessoais" (onSelect)="onItemSelect($event)"
+                  (onDeSelect)="onItemDeSelect($event)">
+                </ng-multiselect-dropdown>
+              </div> -->
+              <form [formGroup] ="dropform">
+                <div class="row">
+                  <div class="col-md-10 text-right">
+                    <div>
+                      <ng-multiselect-dropdown  [placeholder]="'Selecione'" formControlName="Juri"
+                        [settings]="dropdownSettings" [data]="dadosPessoais" [disabled]="!isReadOnly" (onSelect)="onItemSelect($event)" (onDeSelect)="onItemDeSelect($event)">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+
+                  <div class="col-md-2 text-right" style="padding-right: 15px;">
+                    <div>
+                      <button type="button" class="btn btn-primary" [disabled]="dropform.value.Juri.length ==0" [disabled]="!isReadOnly" (click)="addTurmaComissao()">Gravar</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+            </div>
+
+            <table class="content-table">
+
+              <thead>
+                <tr>
+                 <!--  <th scope="col">#</th> -->
+                  <th scope="col">Nome</th>
+                  <th style="text-align: center;">Opções</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let alu of conselho">
+                 <!--  <td scope="row">{{alu.IdTurma}}</td> -->
+                  <td> {{ alu.Funcionarios.Nome}} </td>
+
+                  <td align="center">
+                    <button type="button" name="" id=""  title="Eliminar Aluno" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="apagarConselhoTurma(alu.CodigoComissao)"> <i class="fas fa-trash" style="color: #e81126;"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+        <!--  {{ TurmaForm.value | json }}  -->
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" (click)="activeModal.close('Save click')">Sair</button>
+        <!-- <button type="submit" *ngIf="!isReadOnly" class="btn btn-success" [disabled]="!TurmaForm.valid || !(files.length > 0)">Guardar</button> -->
+        <button type="submit" *ngIf="!isReadOnly" class="btn btn-success" [disabled]="!TurmaForm.valid ">Guardar</button>
+        <button type="submit" *ngIf="isReadOnly" class="btn btn-success" [disabled]="!TurmaForm.valid">Atualizar</button>
+    </div>
+</form>
+

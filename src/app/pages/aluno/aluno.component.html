@@ -1,0 +1,208 @@
+
+
+       <!--  <div class="col-md-12">
+            <h4 class="espaco titulo"><mat-icon>location_city</mat-icon>Lista de Alunos</h4>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a >você esta em: Alunos</a></li>
+                <li class="breadcrumb-item active">Lista de Alunos</li>
+              </ol>
+        </div>
+        <br> -->
+       
+
+        <app-cabecario Titulo='Alunos' labelButton="Novo" (sendDataToParent) = "onAddAluno()"  (Texto)="applyFilter($event)"></app-cabecario>
+
+
+      <!--   <div class="row">
+        <div class="col-md-4 text-right" >
+               <div >
+                   <input class="form-control ml-2 " placeholder="Pesquisar..." type="text" [formControl]="filter" />
+               </div>
+       </div>
+       <div class="col-md-8 text-right" style="padding-right: 10px;">
+                <div  >
+                    <button mat-raised-button class="btn btn-success" (click)="onAddAluno()" > Novo</button>
+                </div>
+        </div>
+    </div> -->
+
+
+    <table class="content-table">
+            <thead >
+                <tr>
+                    <th scope="col"></th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Data de Nascimeto</th>
+                    <th scope="col">Genero</th>
+                    <th scope="col">Opções</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let alu of alunos ">
+
+                   <td>
+                    <img
+                src="{{ getUrlPath(alu.PathPictur) }}"
+                alt=""
+                style="width: 40px; height: 40px"
+                class="rounded-circle"
+                />
+                   </td>
+                    <td>
+                        <!-- <span><img [src]="getUrlPath(alu.PathPictur)" class="mr-2" style="width: 20px"> {{ alu.Nome}}</span> -->
+                        {{ alu.Nome}}
+                    </td>
+
+                  <td>{{alu.DataNasc | date: "dd/MM/yyyy"}}</td>
+                  <td>{{alu.Genero.Sexo1}}</td>
+
+
+                    <td>
+                        <!-- *ngIf=" permitions.VALIDANTE | authcheck " -->
+                        <button type="button" name="" id="" data-toggle="tooltip" data-placement="top" title="Matricular Aluno" class="btn
+                        btn-success btn-sm mr-2" (click)="onAddMatricula(alu)" > <i class="fas fa-id-card"></i></button>
+                        <!-- <button type="button" [routerLink]="'/matricula'" name="" title="Lista de Matriculas" id="" class="btn
+                            btn-primary btn-sm mr-2" > <i class="fas fa-list"></i></button> -->
+                        <button type="button" name="" id="" title="Editar Dados do Aluno" class="btn
+                            btn-warning btn-sm mr-2" (click)="onEditEmployee(alu)" > <i class="fas fa-edit"></i></button>
+                        <button type="button" name="" id="" title="Eliminar Aluno" (click)="onDelete(alu.IdAluno)" class="btn btn-danger btn-sm"> <i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between p-2">
+
+            <ngb-pagination
+            [(page)]="page"
+            [pageSize]="pageSize"
+            [maxSize]="15"
+
+            [collectionSize]="collectionSize" (pageChange)="pageChanged($event)" ></ngb-pagination>
+
+            <select class="custom-select" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="loadalunos()">
+                <option [ngValue]="5">5 items por pagina</option>
+                <option [ngValue]="10">10 items por pagina</option>
+                <option [ngValue]="20">20 items por pagina</option>
+            </select>
+        </div>
+  <!--   </div> -->
+
+
+
+<!-- </div> -->
+
+<!--
+<table class="table align-middle mb-0 bg-white">
+    <thead class="bg-light">
+      <tr>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Position</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>
+          <div class="d-flex align-items-center">
+            <img
+                src="https://mdbootstrap.com/img/new/avatars/8.jpg"
+                alt=""
+                style="width: 45px; height: 45px"
+                class="rounded-circle"
+                />
+            <div class="ms-3">
+              <p class="fw-bold mb-1">John Doe</p>
+              <p class="text-muted mb-0">john.doe@gmail.com</p>
+            </div>
+          </div>
+        </td>
+        <td>
+          <p class="fw-normal mb-1">Software engineer</p>
+          <p class="text-muted mb-0">IT department</p>
+        </td>
+        <td>
+          <span class="badge badge-success rounded-pill d-inline">Active</span>
+        </td>
+        <td>Senior</td>
+        <td>
+          <button type="button" class="btn btn-link btn-sm btn-rounded">
+            Edit
+          </button>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="d-flex align-items-center">
+            <img
+                src="https://mdbootstrap.com/img/new/avatars/6.jpg"
+                class="rounded-circle"
+                alt=""
+                style="width: 45px; height: 45px"
+                />
+            <div class="ms-3">
+              <p class="fw-bold mb-1">Alex Ray</p>
+              <p class="text-muted mb-0">alex.ray@gmail.com</p>
+            </div>
+          </div>
+        </td>
+        <td>
+          <p class="fw-normal mb-1">Consultant</p>
+          <p class="text-muted mb-0">Finance</p>
+        </td>
+        <td>
+          <span class="badge badge-primary rounded-pill d-inline"
+                >Onboarding</span
+            >
+        </td>
+        <td>Junior</td>
+        <td>
+          <button
+                  type="button"
+                  class="btn btn-link btn-rounded btn-sm fw-bold"
+                  data-mdb-ripple-color="dark"
+                  >
+            Edit
+          </button>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="d-flex align-items-center">
+            <img
+                src="https://mdbootstrap.com/img/new/avatars/7.jpg"
+                class="rounded-circle"
+                alt=""
+                style="width: 45px; height: 45px"
+                />
+            <div class="ms-3">
+              <p class="fw-bold mb-1">Kate Hunington</p>
+              <p class="text-muted mb-0">kate.hunington@gmail.com</p>
+            </div>
+          </div>
+        </td>
+        <td>
+          <p class="fw-normal mb-1">Designer</p>
+          <p class="text-muted mb-0">UI/UX</p>
+        </td>
+        <td>
+          <span class="badge badge-warning rounded-pill d-inline">Awaiting</span>
+        </td>
+        <td>Senior</td>
+        <td>
+          <button
+                  type="button"
+                  class="btn btn-link btn-rounded btn-sm fw-bold"
+                  data-mdb-ripple-color="dark"
+                  >
+            Edit
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+
+  </table> -->
