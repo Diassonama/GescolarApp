@@ -1,4 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
 @import '~bootstrap/dist/css/bootstrap.min.css';
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
@@ -319,45 +323,41 @@ mat-checkbox {
   font-family: sans-serif; /* Change your font family */
 }
 
+/*
+ * Re-styling content-table mapping to Tailwind-like components
+ */
 .content-table {
-  border-collapse: collapse;
-  margin: 25px 0;
-  font-size: 0.9em;
-  min-width: 400px;
-  width: 100%;
-  border-radius: 5px 5px 0 0;
-  overflow: hidden;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  @apply min-w-full bg-white rounded-xl shadow-md overflow-hidden border-collapse mb-8 text-sm text-left text-gray-700;
 }
 
-.content-table thead tr {
-  background-color: #4f5251;
-  color: #ffffff;
-  text-align: left;
-  font-weight: bold;
+.content-table thead {
+  @apply bg-gradient-to-r from-blue-600 to-indigo-700 text-white uppercase tracking-wider font-semibold;
 }
 
-.content-table th,
+.content-table th {
+  @apply px-6 py-4;
+}
+
 .content-table td {
-  padding: 12px 15px;
+  @apply px-6 py-3 whitespace-nowrap;
 }
-t
+
 .content-table tbody tr {
-  border-bottom: 1px solid #dddddd;
+  @apply border-b border-gray-200 hover:bg-blue-50 transition-colors duration-200;
 }
 
 .content-table tbody tr:nth-of-type(even) {
-  background-color: #f3f3f3;
+  @apply bg-gray-50 hover:bg-blue-50;
 }
 
 .content-table tbody tr:last-of-type {
-  border-bottom: 2px solid #999f9e;
+  @apply border-b-2 border-indigo-600;
 }
 
 .content-table tbody tr.active-row {
-  font-weight: bold;
-  color: #42dbbc;
+  @apply font-bold text-indigo-600 bg-indigo-50;
 }
+
 .breadcrumb{
   background-color: #fafafa;
   font-weight: 600;
