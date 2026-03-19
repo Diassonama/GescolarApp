@@ -7,6 +7,7 @@ import { ClasseDisciplinaService, ProfessorService, TurmaService, UtilsService, 
 import { BasePage } from '@shared/base-page';
 import { debounceTime, takeUntil } from 'rxjs/operators';
 
+
 @Component({
   selector: 'app-cadastro-nota-form',
   templateUrl: './cadastro-nota-form.component.html',
@@ -59,6 +60,7 @@ export class CadastroNotaFormComponent extends BasePage implements OnInit {
   ngOnInit(): void {
     this.carregaTrimestre();
     this.carregaDisciplinaDoProfessor(this.utilservice.getFunc());
+    console.log(this.utilservice.getFunc());
 
     this.matriculaForm.get('IdTurma')?.valueChanges.subscribe((res) => {
       console.log(res);
@@ -155,7 +157,7 @@ export class CadastroNotaFormComponent extends BasePage implements OnInit {
 
     this.showLoadingView();
     this.notasService.atualizaNotas(group.value).pipe(
-     
+
 
       takeUntil(this.destroySubject))
     .subscribe((response: any) => {

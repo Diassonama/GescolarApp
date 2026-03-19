@@ -23,7 +23,7 @@
     <table class="content-table">
             <thead >
                 <tr>
-                    <th scope="col"></th>
+                   <!--  <th scope="col"></th> -->
                     <th scope="col">Nome</th>
                     <th scope="col">Data de Nascimeto</th>
                     <th scope="col">Genero</th>
@@ -33,15 +33,19 @@
             <tbody>
                 <tr *ngFor="let alu of alunos ">
 
-                   <td>
+                 <!--   <td>
                     <img
                 src="{{ getUrlPath(alu.PathPictur) }}"
                 alt=""
                 style="width: 40px; height: 40px"
                 class="rounded-circle"
                 />
-                   </td>
-                    <td>
+                   </td> -->
+                        <td class="px-6 py-4 font-medium text-tema-texto-principal flex items-center gap-3">
+
+                       <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-xs uppercase">
+                    {{ alu.Nome.charAt(0) }}
+                  </div>
                         <!-- <span><img [src]="getUrlPath(alu.PathPictur)" class="mr-2" style="width: 20px"> {{ alu.Nome}}</span> -->
                         {{ alu.Nome}}
                     </td>

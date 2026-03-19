@@ -9,6 +9,16 @@
 @import '~material-design-icons/iconfont/material-icons.css';
 @import "~bootstrap/dist/css/bootstrap.css";
 
+:root {
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-background: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text-main: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+}
+
 html,
 body {
     height: 100%;
@@ -327,11 +337,11 @@ mat-checkbox {
  * Re-styling general tables and content-table to be completely uniform
  */
 table, .content-table {
-  @apply min-w-full bg-white rounded-xl shadow-none border-collapse text-sm text-left text-gray-800 border-0;
+  @apply min-w-full bg-tema-superficie rounded-xl shadow-none border-collapse text-sm text-left text-tema-texto-principal border-0;
 }
 
 table thead, .content-table thead {
-  @apply bg-gray-50 text-gray-500 uppercase tracking-widest font-bold text-[12px] border-b border-gray-200;
+  @apply bg-tema-fundo text-tema-texto-mutado uppercase tracking-widest font-bold text-[12px] border-b border-tema-borda;
 }
 
 table th, .content-table th {
@@ -339,11 +349,11 @@ table th, .content-table th {
 }
 
 table td, .content-table td {
-  @apply px-6 py-3 bg-transparent text-gray-700 font-medium align-middle text-[13px] border-b border-gray-50;
+  @apply px-6 py-3 bg-transparent text-tema-texto-principal font-medium align-middle text-[13px] border-b border-tema-borda;
 }
 
 table tbody tr, .content-table tbody tr {
-  @apply border-b border-gray-100 hover:bg-slate-50 transition-colors duration-200;
+  @apply border-b border-tema-borda hover:bg-tema-fundo transition-colors duration-200;
 }
 
 table tbody tr:last-of-type td, .content-table tbody tr:last-of-type td {

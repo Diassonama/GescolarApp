@@ -1,14 +1,14 @@
 
 <!-- CUSTOM HEADER / TITLE -->
 <div class="px-4 pt-8 pb-2 max-w-[1400px] mx-auto">
-  <div class="flex flex-col md:flex-row items-start md:items-center justify-between bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-2">
+  <div class="flex flex-col md:flex-row items-start md:items-center justify-between bg-tema-superficie p-6 rounded-xl shadow-sm border border-tema-borda mb-2">
     <div class="flex items-center">
       <div class="bg-indigo-50 w-14 h-14 rounded-2xl mr-5 flex items-center justify-center border border-indigo-100 shadow-inner">
         <mat-icon class="text-indigo-600 scale-125 select-none text-2xl">how_to_reg</mat-icon>
       </div>
       <div>
-        <h1 class="text-2xl font-black text-gray-800 m-0 tracking-tight leading-none mb-1">Matrículas</h1>
-        <p class="text-sm text-gray-500 m-0 font-medium">Gestão, listagem e pesquisa de matrículas de alunos</p>
+        <h1 class="text-2xl font-black text-tema-texto-principal m-0 tracking-tight leading-none mb-1">Matrículas</h1>
+        <p class="text-sm text-tema-texto-mutado m-0 font-medium">Gestão, listagem e pesquisa de matrículas de alunos</p>
       </div>
     </div>
   </div>
@@ -17,10 +17,10 @@
 <div class="px-4 py-4 max-w-[1400px] mx-auto space-y-6">
 
   <!-- FILTER FORM -->
-  <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-    <div class="flex items-center pb-4 border-b border-gray-100 mb-6">
-       <mat-icon class="text-gray-400 mr-2">filter_alt</mat-icon>
-       <h3 class="text-lg font-bold text-gray-800">Filtro de Pesquisa</h3>
+  <div class="bg-tema-superficie rounded-xl shadow-sm border border-tema-borda p-6">
+    <div class="flex items-center pb-4 border-b border-tema-borda mb-6">
+       <mat-icon class="text-tema-texto-mutado mr-2">filter_alt</mat-icon>
+       <h3 class="text-lg font-bold text-tema-texto-principal">Filtro de Pesquisa</h3>
     </div>
 
     <form novalidate [formGroup]="form">
@@ -29,7 +29,7 @@
           <div class="col-span-1 md:col-span-2">
             <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Nº Matrícula</mat-label>
-                <mat-icon matPrefix class="text-gray-400 mr-2 ml-1">tag</mat-icon>
+                <mat-icon matPrefix class="text-tema-texto-mutado mr-2 ml-1">tag</mat-icon>
                 <input matInput formControlName="IdMatricula" />
             </mat-form-field>
           </div>
@@ -37,7 +37,7 @@
           <div class="col-span-1 md:col-span-3">
             <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Nome do Aluno</mat-label>
-                <mat-icon matPrefix class="text-gray-400 mr-2 ml-1">person_search</mat-icon>
+                <mat-icon matPrefix class="text-tema-texto-mutado mr-2 ml-1">person_search</mat-icon>
                 <input matInput formControlName="Nome" placeholder="Ex: João Silva" />
             </mat-form-field>
           </div>
@@ -45,7 +45,7 @@
           <div class="col-span-1 md:col-span-3">
             <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Turma</mat-label>
-                <mat-icon matPrefix class="text-gray-400 mr-2 ml-1">class</mat-icon>
+                <mat-icon matPrefix class="text-tema-texto-mutado mr-2 ml-1">class</mat-icon>
                 <mat-select name="IdTurma" formControlName="IdTurma">
                   <mat-option *ngFor="let s of Turmas" [value]="s.IdTurma">
                     <b>{{s.Turma1}}</b>
@@ -57,7 +57,7 @@
           <div class="col-span-1 md:col-span-2">
             <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Ano Lectivo</mat-label>
-                <mat-icon matPrefix class="text-gray-400 mr-2 ml-1">date_range</mat-icon>
+                <mat-icon matPrefix class="text-tema-texto-mutado mr-2 ml-1">date_range</mat-icon>
                 <mat-select name="Anolectivo" formControlName="Anolectivo">
                   <mat-option *ngFor="let s of anoLetivo | async" [value]="s.Codigo">
                     <b>{{s.Descricao}}</b>
@@ -78,27 +78,27 @@
   </div>
 
   <!-- DATA TABLE -->
-  <div class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden">
+  <div class="bg-tema-superficie rounded-xl shadow-sm border border-tema-borda flex flex-col overflow-hidden">
 
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+        <thead class="bg-tema-fundo">
             <tr>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">#</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Nome</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Ano Lectivo</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Turma</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Classe</th>
-                <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Opções</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-tema-texto-mutado uppercase tracking-wider">#</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-tema-texto-mutado uppercase tracking-wider">Nome</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-tema-texto-mutado uppercase tracking-wider">Ano Lectivo</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-tema-texto-mutado uppercase tracking-wider">Turma</th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-tema-texto-mutado uppercase tracking-wider">Classe</th>
+                <th class="px-6 py-3 text-center text-xs font-semibold text-tema-texto-mutado uppercase tracking-wider">Opções</th>
             </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-100">
-            <tr *ngFor="let alu of matriculas " class="even:bg-gray-50/80 hover:bg-gray-100/70 transition-colors">
+        <tbody class="bg-tema-superficie divide-y divide-gray-100">
+            <tr *ngFor="let alu of matriculas " class="even:bg-tema-fundo/80 hover:bg-gray-100/70 transition-colors">
 
                 <td class="px-6 py-2 whitespace-nowrap text-sm font-medium text-gray-900 border-l-4 border-transparent hover:border-indigo-500">{{alu.IdMatricula}}</td>
-                <td class="px-6 py-2 whitespace-nowrap text-sm font-bold text-gray-800">{{ alu.Aluno.Nome}}</td>
+                <td class="px-6 py-2 whitespace-nowrap text-sm font-bold text-tema-texto-principal">{{ alu.Aluno.Nome}}</td>
                 <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-600">
-                   <span class="bg-white border border-gray-200 text-gray-600 px-2 py-0.5 rounded-md text-xs font-medium shadow-sm">{{alu.Anolectivo}}</span>
+                   <span class="bg-tema-superficie border border-tema-borda text-gray-600 px-2 py-0.5 rounded-md text-xs font-medium shadow-sm">{{alu.Anolectivo}}</span>
                 </td>
                 <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-600">{{alu.Turma.Turma1}}</td>
                 <td class="px-6 py-2 whitespace-nowrap text-sm text-gray-600">{{alu.Turma.Classe.Classe}}</td>
@@ -110,7 +110,7 @@
                          <i class="fas fa-id-card"></i>
                       </button>
 
-                      <button type="button" matTooltip="Pagamentos" class="text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 w-8 h-8 rounded-full transition-colors flex items-center justify-center" [routerLink]="'/home/' + alu.IdMatricula">
+                      <button type="button" matTooltip="Pagamentos" class="text-tema-primario-hover bg-blue-50 hover:bg-blue-100 hover:text-blue-700 w-8 h-8 rounded-full transition-colors flex items-center justify-center" [routerLink]="'/home/' + alu.IdMatricula">
                          <i class="fas fa-money-check-alt"></i>
                       </button>
 
@@ -134,7 +134,7 @@
                 </td>
             </tr>
             <tr *ngIf="matriculas?.length === 0">
-               <td colspan="6" class="px-6 py-8 text-center text-gray-400 text-sm">
+               <td colspan="6" class="px-6 py-8 text-center text-tema-texto-mutado text-sm">
                   Nenhuma matrícula encontrada para os filtros selecionados.
                </td>
             </tr>
@@ -143,7 +143,7 @@
     </div>
 
     <!-- PAGINATION -->
-    <div class="bg-gray-50 border-t border-gray-100 px-6 py-4 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+    <div class="bg-tema-fundo border-t border-tema-borda px-6 py-4 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
         <ngb-pagination
           [(page)]="page"
           [maxSize]="5"
@@ -158,7 +158,7 @@
 
         <div class="flex items-center space-x-2 text-sm text-gray-600">
            <span>Itens por página:</span>
-           <select class="form-select text-sm rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 py-1" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="filtro()">
+           <select class="form-select text-sm rounded-lg border-tema-borda focus:border-indigo-500 focus:ring-indigo-500 py-1" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="filtro()">
               <option [ngValue]="5">5</option>
               <option [ngValue]="10">10</option>
               <option [ngValue]="20">20</option>

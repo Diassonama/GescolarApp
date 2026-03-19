@@ -50,7 +50,7 @@ const routes: Routes = [
       {path: 'home', component: HomeComponent,  data: { breadcrumb: "Propina" } },
       {path: 'home', children: [
         {path: ':id', component: HomeComponent,  data: { breadcrumb: "Propina" },}]},
-   //   {path:'dashboard', component: DashboardComponent, data: { breadcrumb: "Dashboard" },},
+      {path:'dashboard', component: DashboardComponent, data: { breadcrumb: "Dashboard" },},
         {path:'tela', component:BloqueioComponent},
    //    {path:'caixa', component: CaixaComponent, data: { breadcrumb: "Caixa" }, canActivate: [RoleGuard ]},
       {path:'panel', component: ModalPropinaComponent, canActivate: [RoleGuard ]},

@@ -1,0 +1,13 @@
+{
+  "nome_escola": "Escola de Demonstração",
+  "activeTheme": "custom",
+  "properties": {
+    "--color-primary": "#8b5cf6", 
+    "--color-primary-hover": "#7c3aed",
+    "--color-background": "#f5f3ff",
+    "--color-surface": "#ffffff",
+    "--color-text-main": "#2e1065",
+    "--color-text-muted": "#5b21b6",
+    "--color-border": "#ddd6fe"
+  }
+}
