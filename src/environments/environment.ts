@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  API_URL_BASE: 'http://localhost:3700',//,'https://api-gescola.azurewebsites.net',// 'https://api-gescola.benysys.com', //'http://www.intranet.api.local',//'https://gescola-001-site1.htempurl.com', // 'http://www.api.gescola.com',//'https://api-gescola.benysys.com',   //'http://gescolar.local',//
+  API_URL_BASE: 'http://localhost:5000',//,'https://api-gescola.azurewebsites.net',// 'https://api-gescola.benysys.com', //'http://www.intranet.api.local',//'https://gescola-001-site1.htempurl.com', // 'http://www.api.gescola.com',//'https://api-gescola.benysys.com',   //'http://gescolar.local',//
 
 
   //API_URL_BASE: 'http://gescolar.local',
