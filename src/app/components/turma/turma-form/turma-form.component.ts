@@ -67,10 +67,10 @@ export class TurmaFormComponent extends BasePage  implements OnInit {
       allowSearchFilter: true,
     };
     //linha alterada
-/* 
+
       this.turno = this.utilservice.buscaTurno();
       this.classe = this.utilservice.BuscaClasse();
- */
+
 
 
       this.loadData();
@@ -121,7 +121,7 @@ export class TurmaFormComponent extends BasePage  implements OnInit {
 
       console.log('Form Value to submmit', this.TurmaForm.value);
       this.turmaService.create(this.TurmaForm.value).pipe(takeUntil(this.destroySubject)).subscribe((response: any) => {
-        this.showMessage('Sucesso', 'Aluno Criado com sucesso', 'success').then(() => this.activeModal.close('Save click'));
+        this.showMessage('Sucesso', 'Turma criado com sucesso', 'success').then(() => this.activeModal.close('Save click'));
       }, (error: any) => {
         this.showMessage('Erro', 'Ocorreu um erro ao criar Aluno Tente novamente', 'error').then(() => this.activeModal.close('Save click'));
       });

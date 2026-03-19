@@ -16,10 +16,14 @@
                 <td>{{alu.Nome}}</td>
                 <td>{{alu.DataNascimento | date: "dd/MM/yyyy"}}</td>
 
-                <td>
-                    <button type="button" name="" id="" title="Editar Dados do Aluno" class="btn btn-warning btn-sm mr-2" [routerLink]="'/funcionarioForm/' + alu.IdFuncionario" > <i class="fas fa-edit"></i></button>
-                    <button type="button" name="" id="" title="Eliminar Aluno" (click)="onDelete(alu.IdAluno)" class="btn btn-danger btn-sm"> <i class="fas fa-trash"></i></button>
-              </td>
+                <td align="center">
+                    <button type="button" name="" id="" title="Editar Dados do Funcionário" class="btn btn-warning btn-sm mr-2" [routerLink]="'/funcionarioForm/' + alu.IdFuncionario" >
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button type="button" name="" id="" title="Eliminar Funcionário" (click)="onDelete(alu.IdAluno)" class="btn btn-danger btn-sm">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
             </tr>
         </tbody>
 </table>

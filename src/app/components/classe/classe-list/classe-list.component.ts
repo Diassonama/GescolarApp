@@ -37,6 +37,10 @@ export class ClasseListComponent extends BasePage implements OnInit {
   closeResult = '';
   filter = new FormControl('');
 
+  applyFilter(filterValue: string) {
+    this.filter.setValue(filterValue);
+  }
+
   ngOnInit(): void {
     this.publico.verificaLincenca();
     this.loadDisciplina();

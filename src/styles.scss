@@ -324,29 +324,29 @@ mat-checkbox {
 }
 
 /*
- * Re-styling content-table closer to SaaS Image Component
+ * Re-styling general tables and content-table to be completely uniform
  */
-.content-table {
-  @apply min-w-full bg-white rounded-xl shadow-sm border-collapse mb-8 text-sm text-left text-gray-800 border border-gray-100;
+table, .content-table {
+  @apply min-w-full bg-white rounded-xl shadow-none border-collapse text-sm text-left text-gray-800 border-0;
 }
 
-.content-table thead {
-  @apply bg-white text-gray-400 uppercase tracking-wider font-semibold text-xs border-b border-gray-100;
+table thead, .content-table thead {
+  @apply bg-gray-50 text-gray-500 uppercase tracking-widest font-bold text-[12px] border-b border-gray-200;
 }
 
-.content-table th {
+table th, .content-table th {
   @apply px-6 py-4 font-semibold;
 }
 
-.content-table td {
-  @apply px-6 py-5 whitespace-nowrap bg-white text-gray-700 font-medium align-middle;
+table td, .content-table td {
+  @apply px-6 py-3 bg-transparent text-gray-700 font-medium align-middle text-[13px] border-b border-gray-50;
 }
 
-.content-table tbody tr {
-  @apply border-b border-gray-100 hover:bg-gray-50 transition-colors duration-200 cursor-pointer;
+table tbody tr, .content-table tbody tr {
+  @apply border-b border-gray-100 hover:bg-slate-50 transition-colors duration-200;
 }
 
-.content-table tbody tr:last-of-type {
+table tbody tr:last-of-type td, .content-table tbody tr:last-of-type td {
   @apply border-b-0;
 }
 
@@ -360,7 +360,15 @@ mat-checkbox {
 }
 
 .content-table .btn-success {
-  @apply bg-blue-50 text-blue-500 hover:bg-blue-100 hover:text-blue-600 border-none shadow-none rounded-lg p-2 inline-flex items-center justify-center w-9 h-9 transition-colors mr-2;
+  @apply bg-emerald-50 text-emerald-500 hover:bg-emerald-100 hover:text-emerald-600 border-none shadow-none rounded-lg p-2 inline-flex items-center justify-center w-9 h-9 transition-colors mx-1;
+}
+
+.content-table .btn-primary {
+  @apply bg-blue-50 text-blue-500 hover:bg-blue-100 hover:text-blue-600 border-none shadow-none rounded-lg p-2 inline-flex items-center justify-center w-9 h-9 transition-colors mx-1;
+}
+
+.content-table .btn-secondary {
+  @apply bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800 border-none shadow-none rounded-lg p-2 inline-flex items-center justify-center w-9 h-9 transition-colors mx-1;
 }
 
 /* Make icons perfectly center inside the small buttons */
@@ -382,23 +390,53 @@ mat-checkbox {
 
 /* Custom Pagination via Tailwind */
 .pagination {
-  @apply flex pl-0 list-none rounded items-center justify-center space-x-1 mt-4;
+  display: flex !important;
+  padding-left: 0 !important;
+  list-style: none !important;
+  border-radius: 0.25rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.25rem !important;
+  margin-top: 1rem !important;
 }
 
 .pagination .page-item {
-  @apply mx-1;
+  margin: 0 !important;
 }
 
 .pagination .page-link {
-  @apply relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md transition-colors duration-200 outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 shadow-sm ;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0.5rem 0.75rem !important;
+  border: 1px solid #d1d5db !important;
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  border-radius: 0.375rem !important;
+  transition: all 0.2s !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.pagination .page-link:hover {
+  background-color: #f9fafb !important;
+  color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
 }
 
 .pagination .page-item.active .page-link {
-  @apply z-10 bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700 ;
+  z-index: 10 !important;
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
 }
 
 .pagination .page-item.disabled .page-link {
-  @apply text-gray-400 bg-gray-50 cursor-not-allowed border-gray-200 hover:bg-gray-50 ;
+  color: #9ca3af !important;
+  background-color: #f9fafb !important;
+  border-color: #e5e7eb !important;
+  cursor: not-allowed !important;
 }
 
 /* Modern Modals for CRUDs */

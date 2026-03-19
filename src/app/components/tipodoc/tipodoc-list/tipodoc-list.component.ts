@@ -1,4 +1,3 @@
-
 import { DecimalPipe } from '@angular/common';
 import { Component, Injector, OnInit, PipeTransform } from '@angular/core';
 import { FormControl } from '@angular/forms';
@@ -37,6 +36,10 @@ export class TipodocListComponent extends BasePage implements OnInit {
   collectionSize = 0;
   closeResult = '';
   filter = new FormControl('');
+
+  applyFilter(filterValue: string) {
+    this.filter.setValue(filterValue);
+  }
 
   ngOnInit(): void {
     this.publico.verificaLincenca();

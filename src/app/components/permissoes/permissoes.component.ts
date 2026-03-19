@@ -66,6 +66,60 @@ export class PermissoesComponent extends BasePage implements OnInit {
     }
   }
 
+
+  get selectedCount(): number {
+    return this.acesso ? this.acesso.filter(a => a.check).length : 0;
+  }
+
+  toggleCard(ac: any) {
+    if (!this.AcessoForm.get('Perfil')?.value) return; // Need a profile selected first
+
+    ac.check = !ac.check;
+    if (ac.check) {
+      // Add to itemMenu
+      if (!this.itemMenu.find(x => x.IdMenu == ac.IdMenu)) {
+        this.itemMenu.push({
+          IdMenu: ac.IdMenu,
+          IdPerfil: this.AcessoForm.get('Perfil')?.value,
+        });
+      }
+    } else {
+      // Remove from itemMenu
+      let index = this.itemMenu.findIndex((x) => x.IdMenu == ac.IdMenu);
+      if (index !== -1) {
+        this.itemMenu.splice(index, 1);
+      }
+    }
+  }
+
+  toggleAll() {
+    if (!this.AcessoForm.get('Perfil')?.value || !this.acesso || this.acesso.length === 0) return;
+    
+    // Check if we already have all selected
+    const allSelected = this.acesso.every(a => a.check);
+    const targetState = !allSelected;
+
+    this.acesso.forEach(ac => {
+      if (ac.check !== targetState) {
+        ac.check = targetState;
+        
+        if (targetState) {
+          if (!this.itemMenu.find(x => x.IdMenu == ac.IdMenu)) {
+            this.itemMenu.push({
+              IdMenu: ac.IdMenu,
+              IdPerfil: this.AcessoForm.get('Perfil')?.value,
+            });
+          }
+        } else {
+          let index = this.itemMenu.findIndex((x) => x.IdMenu == ac.IdMenu);
+          if (index !== -1) {
+            this.itemMenu.splice(index, 1);
+          }
+        }
+      }
+    });
+  }
+
   Submit(){
     this.menuItemService.create(this.itemMenu).pipe(takeUntil(this.destroySubject)).subscribe(
       (response: any) => {

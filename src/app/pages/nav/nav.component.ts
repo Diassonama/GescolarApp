@@ -35,6 +35,9 @@ import { PautaComponent } from '@component/relatorio-pesquisa/pauta/pauta.compon
   styleUrls: ['./nav.component.scss'],
 })
 export class NavComponent extends BasePage implements OnInit {
+  isCollapsed = false;
+  isRelatoriosOpen = false;
+
   [x: string]: any;
   @ViewChild(MatSidenav)
   sidenav!: MatSidenav;
@@ -313,6 +316,11 @@ modalref.result.then( (result) => {
     } else {
       return 'Lincênça termina em ' + this._serial.contador + ' dias';
     }
+  }
+
+  
+  toggleSidebar() {
+    this.isCollapsed = !this.isCollapsed;
   }
 
   ngAfterViewInit() {

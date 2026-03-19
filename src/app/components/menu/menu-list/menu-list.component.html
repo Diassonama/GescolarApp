@@ -34,9 +34,8 @@
               btn-success btn-sm mr-2" (click)="onAddMatricula(alu.Aluno)" > <i class="fas fa-id-card"></i></button>
               <button type="button" name="" id="" class="btn
                   btn-primary btn-sm mr-2" [routerLink]="'/Home/' + alu.IdMatricula" title="Pagamentos"   > <i class="fas fa-money-check-alt"></i></button> -->
-              <button type="button" name="" id="" class="btn
-                  btn-warning btn-sm mr-2" (click)="onEdit(alu)" title="Alterar menu" > <i class="fas fa-edit"></i></button>
-              <button type="button" name="" id="" class="btn btn-dark btn-sm" (click)="delete(alu.IdMenu)" title="Apagar menu"> <i class="fas fa-trash"></i></button>
+               <button type="button" name="" id="" class="btn btn-warning btn-sm mr-2" (click)="onEdit(alu)" title="Alterar menu" > <i class="fas fa-edit"></i></button>
+               <button type="button" name="" id="" class="btn btn-danger btn-sm" (click)="delete(alu.IdMenu)" title="Apagar menu"> <i class="fas fa-trash"></i></button>
           </td>
       </tr>
   </tbody>

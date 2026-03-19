@@ -3,7 +3,7 @@
   }
 
   mat-sidenav-container {
-    height: calc(100vh - 65px);
+    height: calc(100vh - 64px);
   }
 
   .avatar {
@@ -40,10 +40,10 @@
     width: 6px;
   }
   .scrollbar-hide::-webkit-scrollbar-track {
-    background: transparent; 
+    background: transparent;
   }
   .scrollbar-hide::-webkit-scrollbar-thumb {
-    background-color: #e2e8f0; 
+    background-color: #e2e8f0;
     border-radius: 10px;
   }
 

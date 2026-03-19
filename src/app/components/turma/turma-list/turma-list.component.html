@@ -1,30 +1,6 @@
-<div class="row">
-  <div class="col-md-12">
-      <h4 class="espaco titulo"><mat-icon>location_city</mat-icon>Lista de Turmas</h4>
-      <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a >você esta em: Turmas</a></li>
-          <li class="breadcrumb-item active">Lista de Turmas</li>
-        </ol>
-  </div>
-  <p></p>
+<app-cabecario Titulo="Turmas" labelButton="Nova Turma" (sendDataToParent)="onAddTurma()" (Texto)="applyFilter($event)"></app-cabecario>
 
-
-  <div class="col-md-5 text-right">
-         <div >
-             <input class="form-control ml-2 my_rounded_corners" placeholder="Pesquisar..." type="text" #box  (keyup)="applyFilter(box.value)" />
-         </div>
- </div>
- <div class="col-md-7 text-right" style="padding-right: 8px;">
-          <div  >
-              <button mat-raised-button class="btn btn-success" (click)="onAddTurma()" > Novo</button>
-              <!-- (click)="Registar()" -->
-          </div>
-  </div>
-</div>
-
-    <table class="content-table">
-
-      <thead>
+    <table class="content-table">      <thead>
         <tr>
          <!--  <th scope="col">#</th> -->
           <th scope="col">Turma</th>
@@ -43,18 +19,22 @@
           <td align="center">
             <!-- *ngIf=" permitions.VALIDANTE | authcheck " -->
 
-            <button type="button" name="" id="" title="Editar Dados da Turma" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="onEditTurma(alu)"> <i class="fa fa-regular fa-pen" style="color: #1a41ec;" aria-hidden="true"></i></button>
-           <!--  <button type="button" name="" id="" title="Lista Nominal de Alunos" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="report(alu, 'N')"> <i class="fa fa-file" aria-hidden="true"></i></button>
-      -->       <!-- <button type="button" name="" id="" title="Lista de Alunos/Idade" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="onEditTurma(alu)"> <i class="fas fa-file" style="color: #d3e719;"></i></button>
- -->            <button type="button" class="btn m-btn m-btn--icon btn-sm mr-2" [matMenuTriggerFor]="relatorio"><i class="fas fa-file" style="color: #d3e719;"></i></button>
-            <!--  <button type="button" name="" id="" title="Editar Dados da Turma" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="onEditTurma(alu)"> <i class="fa fa-file-archive" style="color: #ea39d8;"></i></button>
-            <button type="button" name="" id="" title="Editar Dados da Turma" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="onEditTurma(alu)"> <i class="fa fa-file" style="color: #3664ce; "></i></button>
-            <button type="button" name="" id="" title="Editar Dados da Turma" class="btn m-btn m-btn--icon btn-sm mr-2" (click)="onEditTurma(alu)"> <i class="fa fa-file" style="color: #2a9868;"></i></button>
- --><!-- m-btn--icon-only  -->
-            <button type="button" name="" id="" class="btn btn-outline-primary btn-sm mr-2" [routerLink]="'/trocar/' + alu.IdTurma + '/' + alu.Ano" title="Trocar de turma"   > <i class="fas fa-money-check-alt"></i></button>
-            <button type="button" name="" id="" class="btn btn-warning btn-sm mr-2" [routerLink]="'/transitar/' + alu.IdTurma + '/' + alu.Ano" title="Transitar Aluno de Classe"   > <i class="fa fa-retweet" style="color: #7c7e74;" ></i></button>
+            <button type="button" name="" id="" title="Editar Dados da Turma" class="btn btn-warning btn-sm mr-2" (click)="onEditTurma(alu)">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button type="button" class="btn btn-success btn-sm mr-2" [matMenuTriggerFor]="relatorio" title="Relatórios">
+              <i class="fas fa-file"></i>
+            </button>
+            <button type="button" name="" id="" class="btn btn-primary btn-sm mr-2" [routerLink]="'/trocar/' + alu.IdTurma + '/' + alu.Ano" title="Trocar de turma">
+              <i class="fas fa-exchange-alt"></i>
+            </button>
+            <button type="button" name="" id="" class="btn btn-secondary btn-sm mr-2" [routerLink]="'/transitar/' + alu.IdTurma + '/' + alu.Ano" title="Transitar Aluno de Turma">
+              <i class="fas fa-retweet"></i>
+            </button>
 
-            <button type="button" name="" id="" title="Eliminar Aluno" class="btn m-btn m-btn--icon btn-sm mr-2"> <i class="fas fa-trash" style="color: #e81126;"></i></button>
+            <button type="button" name="" id="" title="Eliminar Turma" class="btn btn-danger btn-sm">
+              <i class="fas fa-trash"></i>
+            </button>
             <mat-menu #relatorio="matMenu">
               <button mat-menu-item (click)="report(alu, 'N')">Lista geral de matriculas</button>
               <button mat-menu-item (click)="report(alu, 'G')">Lista Nominal de Alunos</button>

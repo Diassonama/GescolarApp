@@ -1,346 +1,277 @@
-
-<div class="row">
-  <div class="col-md-10">
-      <h4 class="espaco titulo"><mat-icon>location_city</mat-icon>Pagamentos</h4>
-      <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a >você esta em: Pagamento de Propina</a></li>
-          <li class="breadcrumb-item active">Serviços</li>
-        </ol>
-  </div>
-
-  <div class="col-md-2 text-right" style="padding-right: 10px;">
-       <button mat-raised-button class="btn btn-success" [routerLink]="'/matricula'" style="margin:5px;"> Voltar</button>
-  </div>
-</div>
-
-
-
-<div class="main-container " style="background-color: white;">
-
-    <div class="row">
-
-        <div class="col-md-7 col-sm-2 afastar">
-
-            <div class="box-flex space col-md-12 col-sm-2 ">
-                <div class="header header-document">
-                    <div class="row hfluid"><div class="col-md-9 col-xs-9 hfluid">
-                        <div class="header-flex-title">
-
-                            <div class="doc-header" >
-                                <div  class="doc-type-circle doc-type FT texto-negrito">Ano Lectivo: {{anoLectivo}}</div>
-                               <!--  <div class="texto-negrito">FT T01P2022/5</div> -->
-                              <!--   <div class="doc-date texto-negrito">Data: {{data | date:"dd/MM/yyyy"}}</div> -->
-                            </div>
-                        </div>
-                    </div>
-                     <div class="col-md-3 col-xs-3 hfluid">
-                        <div class="bar doc-header-right ">
-                            <div class="office-payment paid">
-                                <span class="icon-check icon">
-
-                                </span> Hoje: {{data | date:"dd/MM/yyyy"}}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-            <div class="content">
-              <form [formGroup]="cadastroForm" >
-
-              <br>
-
-                  <div class="col-md-12 " >
-                    <mat-form-field appearance="outline" >
-                        <mat-label>Turma</mat-label>
-                        <mat-select  name="Turma" formControlName="Turma"  >
-                          <app-consulta-drop-down (Texto)="onKey($event)" ></app-consulta-drop-down>
-                        <mat-option *ngFor="let s of turmas"  [value]="s.IdTurma">{{s.Turma1}}</mat-option>
-                        </mat-select>
-                        <mat-error *ngIf="cadastroForm.get('Turma')?.hasError('required')">Turma é obrigatório</mat-error>
-                    </mat-form-field>
-                </div>
-            <!--   <div *ngIf="isDone; else loading"> -->
-              <div class="col-md-12 " >
-                <mat-form-field appearance="outline" class="example-form-field">
-
-                  <mat-label>Aluno</mat-label>
-                  <mat-select formControlName="Aluno" required>
-                    <!-- <div *ngIf="isLoading"><img src="/assets/gif/Chronos.gif" class="center"/></div> -->
-                    <app-consulta-drop-down  (Texto)="filtrarMatricula($event)" ></app-consulta-drop-down>
-
-                    <mat-option  *ngFor="let state of matriculas" [value]="state.IdMatricula">{{state.Aluno.Nome}}</mat-option>
-                    <br>
-                  </mat-select>
-
-                  <mat-error *ngIf="cadastroForm.get('Aluno')?.hasError('required')"> Aluno é obrigatório. </mat-error>
-
-                </mat-form-field>
-              </div>
-            <!-- </div> -->
-
-            <ng-template #loading class="loading-spinner">
-              <div ><img src="/assets/gif/Spinner-3.gif" class="center"/></div>
-            </ng-template>
-
-              </form>
-            </div>
-        </div>
-
-
-            <div class="card">
-                <div class="card-header">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <label class="texto-negrito">Mensalidade(s)</label>
-                           <!--  <span class="cart-span-title">Meu Perfil</span> -->
-                        </div>
-                        <div class="col-md-4 ">
-                       <!--  <mat-menu #animals="matMenu">
-                          <button class="btn  btn-light boderleft mr-2" mat-menu-item >Movimentações</button>
-                          <button mat-menu-item >Administrativo</button>
-                        </mat-menu> -->
-                        <button mat-button [matMenuTriggerFor]="menu" style="float: right;"><i class="fa fa-bars"></i>Propinas/Serviços</button>
-                        <mat-menu #menu="matMenu">
-                          <button mat-menu-item data-toggle="modal" (click)="filtrarMensalidade('161')" data-target="#information_modal">Propinas</button>
-                          <button mat-menu-item data-toggle="modal" (click)="filtrarMensalidade('0')" data-target="#information_modal">Transp/multa/serviços</button>
-                        </mat-menu>
-
-                      </div>
-
-                        <!-- <div class="col-md-3 doc-header-right">
-                            <button class="btn  btn-light boderleft mr-2" id="" data-toggle="modal" data-target="#information_modal" style="float: right;"><i class="fa fa-bars"></i>Serviços</button>
-                        </div> -->
-                    </div>
-
-                    <!-- <a class="cart-a-button btn btn-secondary btn-sm" name="" id="" (click)="editProfile()" role="button"><i class="fa fa-edit" aria-hidden="true"></i></a> -->
-                </div>
-                <div class="card-body custom-table-first">
-
-                    <div class="form-row">
-                        <div class="col-md-12 col-sm-12 ">
-                            <div class="list-group list-group-flush" >
-                                <table class="table table-hover table-inverse">
-                                    <thead class="thead-inverse">
-                                        <tr>
-                                            <th>Serviço</th>
-                                            <th>Mês</th>
-                                           <!--  <th  >Dias Atrazado</th> -->
-                                            <th class="text-right">Multa</th>
-                                            <th class="text-right">Valor</th>
-                                            <th class="text-right">Valor Total</th>
-                                            <th>Opções</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr *ngFor="let persDoc of products">
-                                            <td scope="row">{{persDoc.ContaCaixa.Conta}}</td>
-                                            <td scope="row">{{persDoc.Mes.Mes }}</td>
-                                            <!-- <td class="text-center" scope="row">{{persDoc.DiasAtrazado }}</td> -->
-                                            <td class="text-right" scope="row">{{persDoc.Multa |currency:" ":"symbol" }}</td>
-                                            <td class="text-right">{{persDoc.ValorApagar | currency:" ":"symbol"}}</td>
-
-                                            <td class="text-right">{{persDoc.ValorApagar + persDoc.Multa | currency:" ":"symbol" }}</td>
-                                            <td>
-                                                <a name="" id="" class="btn m-btn m-btn--icon btn-sm mr-2" role="button" (click)="removeItem(persDoc)" ><i class="fa fa-trash" style="color: #e81126;" aria-hidden="true"></i></a>
-                                                <!--  <button type="button" name="" id="" title="Eliminar Aluno" class="btn m-btn m-btn--icon btn-sm mr-2"> <i class="fas fa-trash" style="color: #e81126;"></i></button> -->
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                    <tfoot>
-                                        <tr >
-                                            <td></td>
-                                            <td></td>
-                                            <td></td>
-
-                                            <!-- <td colspan="2" class="total">Total</td> -->
-                                           <!--  <td colspan="4"></td> -->
-                                            <td class="total texto-negrito ">Total </td>
-                                            <td class="text-right texto-negrito total " > {{grandTotal | currency:" ":"symbol" }}</td>
-                                            <td></td>
-
-                                             <!-- text-right -->
-<!--                                 <td><span>Subtotal for {{grandTotal | currency:" ":"symbol" }}%</span></td>
-                                <td>{{grandTotal / 100.0}}</td> -->
-                                        </tr>
-                                    </tfoot>
-                                </table>
-
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-        <div class="col-md-5 col-sm-8">
-            <form [formGroup]="MensalidadeForm" (ngSubmit)="onSubmit()">
-            <div class="card afastar" style="width: 100%; height:500px">
-                <div class="card-header">
-                    <span class="cart-span-title texto-negrito">Pagamentos</span>
-                    <a class="cart-a-button" name="" id=""  role="button"></a>
-                </div>
-                <br>
-                <div class="row">
-                  <div class="col-md-12">
-                    <mat-form-field appearance="outline" >
-                        <mat-label>Data de Pagamento</mat-label>
-                        <input matInput [matDatepicker]="DataPagamento" readonly name="DataPagamento" formControlName="DataPagamento">
-                        <mat-datepicker-toggle matSuffix [for]="DataPagamento"></mat-datepicker-toggle>
-                        <mat-datepicker [startAt]="date"  #DataPagamento></mat-datepicker>
-                        <mat-error *ngIf="MensalidadeForm.get('DataPagamento').hasError('required')"> Data de pagamento é obrigatório.  </mat-error>
-
-                    </mat-form-field>
-                  </div>
-                <div class="col-md-12">
-                    <mat-form-field appearance="outline">
-                      <mat-label class="texto-negrito">Tipo de Pagamentos</mat-label>
-                      <mat-select name="IdTipoPagamento" readonly formControlName="IdTipoPagamento" required>
-                        <mat-option>-seleccione-</mat-option>
-                        <mat-option *ngFor="let n of TipoPagamento | async" [value]="n.IdTipoPagamento">
-                          {{n.TipoPagamento1}}
-                        </mat-option>
-                      </mat-select>
-                      <mat-error *ngIf="MensalidadeForm.get('IdTipoPagamento')?.hasError('required')" > Tipo de Pagamentos é obrigatório. </mat-error>
-
-                   <!--   <mat-error *ngIf="trabalhadorForm.get('Id_Nacionalidade').hasError('required')">Seleccione o genero</mat-error>
-                       <mat-hint>{{Id_Sexo.value?.sound}}</mat-hint> -->
-                    </mat-form-field>
-                  </div>
-                  <div class="col-md-12">
-                    <mat-form-field appearance="outline">
-                      <mat-label class="texto-negrito">Banco</mat-label>
-                      <mat-select name="Banco" readonly formControlName="Banco" required>
-                        <mat-option>-seleccione-</mat-option>
-                        <mat-option *ngFor="let n of Bancos | async" [value]="n.IdBanco">
-                          {{n.Sigla}}
-                        </mat-option>
-                      </mat-select>
-                      <mat-error *ngIf="MensalidadeForm.get('Banco')?.hasError('required')" > Banco é obrigatório. </mat-error>
-
-                   <!--   <mat-error *ngIf="trabalhadorForm.get('Id_Nacionalidade').hasError('required')">Seleccione o genero</mat-error>
-                       <mat-hint>{{Id_Sexo.value?.sound}}</mat-hint> -->
-                    </mat-form-field>
-                  </div>
-                  <div class="col-md-12">
-                    <mat-form-field appearance="outline" >
-                        <mat-label class="texto-negrito">Desconto em %</mat-label>
-                        <input matInput formControlName="Desconto" maxlength="9" type="number"  (blur)="getCalculadesconto()"  />
-                        <mat-icon matSuffix class="secondary-text" >money_off</mat-icon >
-                        <mat-error *ngIf="MensalidadeForm.get('Desconto')?.hasError('required')"> Desconto é obrigatório. </mat-error>
-                    </mat-form-field>
-                  </div>
-
-                   <div class="col-md-12">
-                    <mat-form-field appearance="outline" >
-                        <mat-label class="texto-negrito">Total a Pagar</mat-label>
-                        <input matInput formControlName="Valor" maxlength="9" type="number"  class="texto-negrito"/>
-                        <mat-icon matSuffix class="secondary-text" >money_off</mat-icon >
-                        <mat-error *ngIf="MensalidadeForm.get('Valor')?.hasError('required')"> Total a Pagar é obrigatório. </mat-error>
-                    </mat-form-field>
-                  </div>
-                  <div class="col-md-12">
-                    <mat-form-field appearance="outline" >
-                        <mat-label class="texto-negrito">Borderoux</mat-label>
-                        <input matInput formControlName="Borderoux" maxlength="7" type="text"/>
-                        <mat-icon matSuffix class="secondary-text" >money</mat-icon >
-                        <mat-error *ngIf="MensalidadeForm.get('Borderoux')?.hasError('required')"> Borderoux é obrigatório. </mat-error>
-                    </mat-form-field>
-                  </div>
-
-                   <div class="col-md-12">
-                    <mat-form-field appearance="outline" >
-                        <mat-label class="texto-negrito">Saldo</mat-label>
-                        <input matInput formControlName="Saldo" maxlength="9" readonly type="number"/>
-                        <mat-icon matSuffix class="secondary-text" >money_off</mat-icon >
-                        <mat-error *ngIf="MensalidadeForm.get('Saldo')?.hasError('required')"> Saldo é obrigatório. </mat-error>
-                    </mat-form-field>
-                  </div>
-
-                </div>
-                  <button type="submit"  class="btn btn-success" [disabled]="!MensalidadeForm.valid" >Criar Factura</button>
-                 <!--  <ngx-extended-pdf-viewer [src]="pdfSource" [useBrowserLocale]="true"> </ngx-extended-pdf-viewer> -->
-                </div>
-        </form>
-        </div>
-
+<!-- CUSTOM HEADER / TITLE -->
+<div class="px-4 pt-8 pb-2 max-w-[1400px] mx-auto">
+  <div class="flex flex-col md:flex-row items-start md:items-center justify-between bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-2">
+    <div class="flex items-center">
+      <div class="bg-blue-50 w-14 h-14 rounded-2xl mr-5 flex items-center justify-center border border-blue-100 shadow-inner">
+        <mat-icon class="text-blue-600 scale-125 select-none text-2xl">payments</mat-icon>
+      </div>
+      <div>
+        <h1 class="text-2xl font-black text-gray-800 m-0 tracking-tight leading-none mb-1">Pagamento de Propinas</h1>
+        <p class="text-sm text-gray-500 m-0 font-medium">Gestão de mensalidades, serviços e multas do aluno</p>
+      </div>
     </div>
-    <br>
+    <div class="mt-4 md:mt-0">
+      <button mat-stroked-button color="primary" class="!rounded-lg !py-1 !border-gray-300 !text-gray-700 hover:!bg-gray-50" [routerLink]="'/matricula'">
+         <mat-icon>arrow_back</mat-icon> Voltar
+      </button>
+    </div>
+  </div>
+</div>
 
+<div class="px-4 py-4 max-w-[1400px] mx-auto space-y-6">
 
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-span-1 lg:col-span-8 flex flex-col space-y-6">
+
+      <!-- HEADER INFO -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex justify-between items-center">
+        <div>
+           <div class="text-sm text-gray-500 font-medium uppercase tracking-wider mb-1">Ano Lectivo</div>
+           <div class="text-xl font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-lg inline-block">{{anolectivo}}</div>
+        </div>
+        <div class="text-right">
+           <div class="text-sm text-gray-500 font-medium pb-1 flex items-center justify-end uppercase tracking-wider">
+              <mat-icon class="text-green-500 mr-1" style="font-size:18px; width:18px; height:18px;">check_circle</mat-icon> Hoje
+           </div>
+           <div class="text-lg font-bold text-gray-800">{{data | date:"dd/MM/yyyy"}}</div>
+        </div>
+      </div>
+
+      <!-- FILTER FORM -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <form [formGroup]="cadastroForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Selecione a Turma</mat-label>
+            <mat-icon matPrefix class="text-blue-500 mr-2 ml-1">class</mat-icon>
+            <mat-select name="Turma" formControlName="Turma">
+              <app-consulta-drop-down (Texto)="onKey($event)"></app-consulta-drop-down>
+              <mat-option *ngFor="let s of turmas" [value]="s.IdTurma">{{s.Turma1}}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="cadastroForm.get('Turma')?.hasError('required')">Turma é obrigatório</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Selecione o Aluno</mat-label>
+            <mat-icon matPrefix class="text-blue-500 mr-2 ml-1">person</mat-icon>
+            <mat-select formControlName="Aluno" required>
+              <app-consulta-drop-down (Texto)="filtrarMatricula($event)"></app-consulta-drop-down>
+              <mat-option *ngFor="let state of matriculas" [value]="state.IdMatricula">{{state.Aluno.Nome}}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="cadastroForm.get('Aluno')?.hasError('required')">Aluno é obrigatório.</mat-error>
+          </mat-form-field>
+        </form>
+      </div>
+
+      <!-- ITEMS TABLE -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col overflow-hidden">
+        <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+          <h3 class="text-lg font-bold text-gray-800 flex items-center">
+            <mat-icon class="mr-2 text-blue-500">shopping_cart</mat-icon>Mensalidade(s)
+          </h3>
+          <button mat-flat-button color="primary" [matMenuTriggerFor]="menu" class="!rounded-lg !py-1 shadow-sm">
+             <mat-icon>add</mat-icon> Adicionar Serviço
+          </button>
+          <mat-menu #menu="matMenu" class="rounded-xl shadow-lg border border-gray-100">
+            <button mat-menu-item data-toggle="modal" (click)="filtrarMensalidade('161')" data-target="#information_modal" class="hover:bg-blue-50 hover:text-blue-600 transition-colors">
+              <mat-icon class="text-blue-500">school</mat-icon> Propinas
+            </button>
+            <button mat-menu-item data-toggle="modal" (click)="filtrarMensalidade('0')" data-target="#information_modal" class="hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
+              <mat-icon class="text-indigo-500">directions_bus</mat-icon> Transp/Multa/Serviços
+            </button>
+          </mat-menu>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Serviço</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Mês</th>
+                    <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Multa</th>
+                    <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Valor</th>
+                    <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Valor Total</th>
+                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Opções</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                <tr *ngFor="let persDoc of products" class="hover:bg-gray-50/50 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">{{persDoc.ContaCaixa.Conta}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{persDoc.Mes.Mes }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-red-500 text-right font-medium">{{persDoc.Multa |currency:" ":"symbol" }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 text-right">{{persDoc.ValorApagar | currency:" ":"symbol"}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900 text-right">{{persDoc.ValorApagar + persDoc.Multa | currency:" ":"symbol" }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                        <button type="button" class="text-red-500 hover:text-red-700 hover:bg-red-50 p-2 rounded-full transition-colors" title="Eliminar" (click)="removeItem(persDoc)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="products?.length === 0">
+                   <td colspan="6" class="px-6 py-8 text-center text-gray-400 text-sm">
+                      Nenhum serviço adicionado. Clique no botão acima para adicionar.
+                   </td>
+                </tr>
+            </tbody>
+            <tfoot class="bg-gray-50 border-t-2 border-gray-200">
+                <tr>
+                    <td colspan="4" class="px-6 py-4 text-right text-sm font-bold text-gray-700 uppercase tracking-wider">Total Geral</td>
+                    <td class="px-6 py-4 text-right text-lg font-black text-blue-600 tracking-tight">{{grandTotal | currency:" ":"symbol" }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN (PAYMENT CHECKOUT) -->
+    <div class="col-span-1 lg:col-span-4">
+      <form [formGroup]="MensalidadeForm" (ngSubmit)="onSubmit()" class="sticky top-[140px]">
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-6 flex flex-col space-y-1">
+
+          <div class="flex items-center pb-4 border-b border-gray-100 mb-4">
+             <mat-icon class="text-green-500 mr-2">payment</mat-icon>
+             <h3 class="text-xl font-bold text-gray-800">Finalizar Pagamento</h3>
+          </div>
+
+          <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Data de Pagamento</mat-label>
+              <input matInput [matDatepicker]="DataPagamento" readonly name="DataPagamento" formControlName="DataPagamento">
+              <mat-datepicker-toggle matSuffix [for]="DataPagamento"></mat-datepicker-toggle>
+              <mat-datepicker [startAt]="date" #DataPagamento></mat-datepicker>
+              <mat-error *ngIf="MensalidadeForm.get('DataPagamento').hasError('required')">Data de pagamento é obrigatória.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label class="font-medium">Tipo de Pagamento</mat-label>
+            <mat-icon matPrefix class="text-green-500 mr-2 ml-1">account_balance_wallet</mat-icon>
+            <mat-select name="IdTipoPagamento" readonly formControlName="IdTipoPagamento" required>
+              <mat-option>-seleccione-</mat-option>
+              <mat-option *ngFor="let n of TipoPagamento | async" [value]="n.IdTipoPagamento">
+                {{n.TipoPagamento1}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="MensalidadeForm.get('IdTipoPagamento')?.hasError('required')">Tipo de Pagamento é obrigatório.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label class="font-medium">Banco</mat-label>
+            <mat-icon matPrefix class="text-indigo-500 mr-2 ml-1">account_balance</mat-icon>
+            <mat-select name="Banco" readonly formControlName="Banco" required>
+              <mat-option>-seleccione-</mat-option>
+              <mat-option *ngFor="let n of Bancos | async" [value]="n.IdBanco">
+                {{n.Sigla}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="MensalidadeForm.get('Banco')?.hasError('required')">Banco é obrigatório.</mat-error>
+          </mat-form-field>
+
+          <div class="grid grid-cols-2 gap-4">
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label class="font-medium">Desconto (%)</mat-label>
+                <input matInput formControlName="Desconto" maxlength="9" type="number" (blur)="getCalculadesconto()"/>
+                <mat-icon matSuffix class="text-gray-400">percent</mat-icon>
+                <mat-error *ngIf="MensalidadeForm.get('Desconto')?.hasError('required')">Obrigatório.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label class="font-medium">Total a Pagar</mat-label>
+                <input matInput formControlName="Valor" maxlength="9" type="number" class="font-bold text-blue-600"/>
+                <mat-icon matSuffix class="text-blue-500">monetization_on</mat-icon>
+                <mat-error *ngIf="MensalidadeForm.get('Valor')?.hasError('required')">Obrigatório.</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label class="font-medium">Borderoux / Ref</mat-label>
+                <input matInput formControlName="Borderoux" maxlength="7" type="text"/>
+                <mat-icon matSuffix class="text-gray-400">receipt_long</mat-icon>
+                <mat-error *ngIf="MensalidadeForm.get('Borderoux')?.hasError('required')">Obrigatório.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label class="font-medium">Saldo Final</mat-label>
+                <input matInput formControlName="Saldo" maxlength="9" readonly type="number" class="font-bold text-green-600"/>
+                <mat-icon matSuffix class="text-green-500">account_balance_wallet</mat-icon>
+                <mat-error *ngIf="MensalidadeForm.get('Saldo')?.hasError('required')">Obrigatório.</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="pt-4 mt-2 border-t border-gray-100">
+            <button type="submit" class="w-full py-4 text-lg bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center" [disabled]="!MensalidadeForm.valid">
+               <mat-icon class="mr-2">point_of_sale</mat-icon> Processar Factura
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+  <br>
 </div>
 
 
+<!-- left modal  modal_outer right_modal -->
+<div class="modal fade" id="information_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <form method="post" id="get_quote_frm" class="w-full">
+      <div class="modal-content rounded-2xl shadow-2xl border-0 overflow-hidden">
 
-  <!-- left modal  modal_outer right_modal -->
-<div class="modal modal_outer right_modal fade" id="information_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2" >
-    <div class="modal-dialog" role="document">
-       <form method="post"  id="get_quote_frm">
-        <div class="modal-content ">
-            <!-- <input type="hidden" name="email_e" value="admin@filmscafe.in"> -->
-            <div class="modal-header">
-              <h2 class="modal-title">Serviços/Produtos:</h2>
-              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div  style=" height:480px">
-            <div class="modal-body get_quote_view_modal_body">
-               <div class="card-body table-responsive custom-table">
-                <table class="table table-hover table-inverse">
-                    <thead class="thead-inverse">
-                        <tr>
-                            <th>Tipo</th>
-                            <th>Mês</th>
-                            <th>Data Venc</th>
-                            <th>Valor</th>
-                          <!--   <th>Situacão</th> -->
-                            <th>Opções</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+        <div class="modal-header bg-gray-50 border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+          <h2 class="modal-title font-bold text-xl text-gray-800 flex items-center">
+            <mat-icon class="text-blue-500 mr-2">view_list</mat-icon> Serviços Pendentes
+          </h2>
+          <button type="button" class="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50 outline-none" data-dismiss="modal" aria-label="Close">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
 
-                        <tr *ngFor="let persDoc of mensalidade2">
+        <div class="modal-body p-0 max-h-[60vh] overflow-y-auto w-full">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-white sticky top-0 z-10 shadow-sm">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Tipo/Conta</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Mês</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Vencimento</th>
+                    <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Valor</th>
+                    <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-100">
+                <tr *ngFor="let persDoc of mensalidade2" class="hover:bg-blue-50/30 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">{{persDoc.ContaCaixa.Conta}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{persDoc.Mes.Mes}}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                        <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-md text-xs font-medium">{{persDoc.DataVencimento | date: "dd/MM/yyyy"}}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900 text-right">{{persDoc.ValorApagar |currency:" ":"symbol" }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center space-x-2">
 
-                            <td scope="row">{{persDoc.ContaCaixa.Conta}}</td>
-                            <td scope="row">{{persDoc.Mes.Mes}}</td>
-                            <td scope="row">{{persDoc.DataVencimento | date: "dd/MM/yyyy"}}</td>
+                        <button [hidden]="persDoc.Situacao=='LIQUIDADA'" (click)="addtocart(persDoc)" type="button" class="text-green-600 bg-green-50 hover:bg-green-100 hover:text-green-700 p-2 rounded-full transition-colors shadow-sm" title="Adicionar ao Carrinho">
+                           <i class="fas fa-cart-plus"></i>
+                        </button>
 
-                            <td scope="row">{{persDoc.ValorApagar |currency:" ":"symbol" }}</td>
-                           <!--  <td>{{persDoc.DataVencimento | date: "dd/MM/yyyy"}}</td> -->
+                        <button *ngIf="persDoc.Situacao=='LIQUIDADA'" (click)="printOrOpenPdf(persDoc.MovimentosCaixas.Documento,'Print')" type="button" class="text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 p-2 rounded-full transition-colors shadow-sm" title="Imprimir Recibo">
+                           <i class="fas fa-print"></i>
+                        </button>
 
-                           <!--  <td>{{persDoc.Situacao}}</td> -->
-                            <td>
-                               <!--  <a name="" id="" class="btn btn-sm btn-light" role="button" (click)="addtocart(persDoc)"  ><i class="fa fa-cart-plus" aria-hidden="true"></i></a> -->
-                                <button [hidden]="persDoc.Situacao=='LIQUIDADA'" (click)="addtocart(persDoc)"  type="button" name="" id="" class="btn btn-light
-                                btn-sm"> <i class="fas fa-check"></i></button>
-                                <button *ngIf="persDoc.Situacao=='LIQUIDADA'" (click)="printOrOpenPdf(persDoc.MovimentosCaixas.Documento,'Print')"  type="button" name="" id="" class="btn btn-light
-                                btn-sm"> <i class="fas fa-print"></i></button>
+                        <button *ngIf="persDoc.Situacao=='LIQUIDADA'" (click)="AnularPagamento(persDoc, 0)" title="Anular Pagamento" type="button" class="text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-700 p-2 rounded-full transition-colors shadow-sm">
+                           <i class="fas fa-ban"></i>
+                        </button>
 
+                        <button (click)="AnularPagamento(persDoc, 1)" title="Eliminar Registro" type="button" class="text-red-500 bg-red-50 hover:bg-red-100 hover:text-red-700 p-2 rounded-full transition-colors shadow-sm">
+                           <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
 
-                                <button *ngIf="persDoc.Situacao=='LIQUIDADA'" (click)="AnularPagamento(persDoc, 0)" title="Anular" type="button" name="" id="" class="btn btn-light
-                                btn-sm"> <i class="fa fa-ban" style="color: #e8e111;"></i></button>
-                                <button  (click)="AnularPagamento(persDoc, 1)" title="Eliminar" type="button" name="" id="" class="btn btn-light
-                                btn-sm"> <i class="fa fa-trash" style="color: #e81126;"></i></button>
-                                <!-- <button type="button" name="" id="" class="btn
-                            btn-warning btn-sm mr-2" title="Alterar Matricula" > <i class="fas fa-edit"></i></button>
-                        <button type="button" name="" id="" class="btn btn-dark
-                            btn-sm" title="Apagar Matricula"> <i class="fas fa-trash"></i></button> -->
-                            </td>
-
-
-
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            </div>
-            </div>
-
-        </div><!-- modal-content -->
-      </form>
-    </div><!-- modal-dialog -->
-</div><!-- modal -->
-
+      </div>
+    </form>
+  </div>
+</div>

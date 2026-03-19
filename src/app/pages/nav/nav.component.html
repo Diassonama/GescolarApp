@@ -36,9 +36,9 @@
 
  -->
 
-  <div class="flex flex-col md:flex-row items-center justify-between p-4 bg-white shadow-md border-b border-gray-200 sticky top-0 z-50 nav">
-    <div class="flex items-center space-x-4 mb-4 md:mb-0">
-      <button mat-icon-button (click)="sidenav.toggle()" class="text-gray-600 hover:text-gray-900 transition-colors">
+    <div class="flex items-center justify-between h-16 bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50 nav">
+    <div class="flex items-center space-x-4">
+      <button mat-icon-button (click)="toggleSidebar()" class="text-gray-600 hover:text-gray-900 transition-colors">
           <mat-icon style="font-size: 28px;">menu</mat-icon>
       </button>
       <div class="h-8 w-px bg-gray-300 md:block hidden"></div>
@@ -48,7 +48,7 @@
     </div>
 
     <div class="flex items-center space-x-6">
-      <div class="hidden sm:flex items-center text-sm font-medium text-gray-600 bg-gray-100 px-4 py-2 rounded-full cursor-default">
+      <div class="hidden sm:flex items-center text-sm font-medium text-gray-600 bg-gray-100 py-2 rounded-full cursor-default">
         <mat-icon class="mr-1 text-gray-500" style="font-size: 18px;">event</mat-icon>
         Ano Lectivo: <span class="ml-1 text-blue-600 font-bold">{{anolectivo}}</span>
       </div>
@@ -80,7 +80,7 @@
 
       <div class="h-8 w-px bg-gray-300"></div>
 
-      <button class="bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 flex items-center rounded-lg transition-colors shadow-sm" (click)="logout()">
+      <button class="bg-red-500 hover:bg-red-600 text-white font-medium py-2 flex items-center rounded-lg transition-colors shadow-sm" (click)="logout()">
           <mat-icon class="mr-1" style="font-size: 20px;">exit_to_app</mat-icon>
           Sair
       </button>
@@ -95,101 +95,97 @@
 </button> -->
 
 
-  <mat-sidenav-container class="h-screen bg-gray-50 flex">
-    <mat-sidenav #sidenav="matSidenav" class="w-72 bg-white shadow-xl border-r border-gray-100 flex flex-col h-full rounded-tr-xl rounded-br-xl transition-all duration-300">
-      
+  <mat-sidenav-container autosize class="h-screen bg-gray-50 flex">
+        <mat-sidenav #sidenav="matSidenav" mode="side" opened="true" [ngClass]="isCollapsed ? 'w-20' : 'w-64'" class="bg-slate-900 !rounded-none shadow-xl border-r border-slate-800 flex flex-col h-full transition-all duration-300">
+
       <!-- Side Menu Header -->
-      <div class="p-6 border-b border-gray-100 flex items-center justify-center bg-gradient-to-r from-blue-50 to-white">
-        <div class="text-blue-600 font-bold text-lg tracking-wider uppercase flex items-center">
-          <mat-icon class="mr-2 text-blue-500">school</mat-icon> Menu Principal
+      <div class="p-6 border-b border-gray-100 flex items-center justify-center bg-gray-900 border-gray-800">
+        <div class="text-white font-bold text-lg tracking-wider uppercase flex items-center">
+          <mat-icon class="mr-2 text-gray-300">school</mat-icon><span *ngIf="!isCollapsed">Menu Principal</span>
         </div>
       </div>
 
       <!-- Scrollable Navigation content -->
       <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1 scrollbar-hide">
-        
-        <button *ngFor="let route of userRoutes" routerLink="{{route.Menus.Path}}" class="w-full flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 group">
-          <mat-icon class="text-gray-400 group-hover:text-blue-500 group-hover:scale-110 transition-transform duration-200 mr-3">{{route.Menus.PreIcon}}</mat-icon>
-          <span class="font-medium font-sans text-sm">{{route.Menus.Nome}}</span>
+
+        <button *ngFor="let route of userRoutes" routerLink="{{route.Menus.Path}}" routerLinkActive="!border-blue-500 !bg-slate-700 !text-white" routerLinkActive="!border-blue-500 !bg-slate-700 !text-white" [ngClass]="isCollapsed ? 'w-full justify-center px-0' : 'w-[calc(100%-1rem)] px-4'" class=" flex items-center py-2 border-l-4 border-transparent text-sm hover:border-slate-500 hover:bg-slate-800 m-0 text-gray-300 rounded-none rounded-r-lg hover:bg-gray-800 hover:text-white transition-all duration-200 group">
+          <mat-icon class="text-gray-400 group-hover:text-white group-hover:scale-110 transition-transform duration-200 mr-3" style="font-size: 28px; width: 28px; height: 28px;">{{route.Menus.PreIcon}}</mat-icon>
+          <span *ngIf="!isCollapsed" class="font-medium font-sans text-sm">{{route.Menus.Nome}}</span>
         </button>
 
         <div *ngIf="perfil=='ADMINISTRADOR' || perfil=='SECRETARIA' || perfil=='FINANÇAS'">
-          <div class="mt-4 mb-2 px-4 text-xs font-semibold text-gray-400 uppercase tracking-widest">Financeiro & Relatórios</div>
-          
-          <button [matMenuTriggerFor]="animals" class="w-full flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-purple-50 hover:text-purple-600 transition-all duration-200 group">
-            <mat-icon class="text-gray-400 group-hover:text-purple-500 group-hover:scale-110 transition-transform duration-200 mr-3">pie_chart</mat-icon>
-            <span class="font-medium text-sm flex-1 text-left">Relatórios</span>
-            <mat-icon class="text-gray-400 text-sm">chevron_right</mat-icon>
+          <div *ngIf="!isCollapsed" class="mt-4 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-widest whitespace-nowrap">Financeiro & Relatórios</div>
+
+
+          <!-- Relatórios Collapsible -->
+          <button (click)="isRelatoriosOpen = !isRelatoriosOpen" [ngClass]="isCollapsed ? 'w-full justify-center px-0' : 'w-[calc(100%-1rem)] px-4'" class="flex items-center py-2 border-l-4 border-transparent text-sm hover:border-slate-500 hover:bg-slate-800 m-0 text-gray-300 rounded-none rounded-r-lg hover:text-white transition-all duration-200 group">
+            <mat-icon class="text-gray-400 group-hover:text-white group-hover:scale-110 transition-transform duration-200 mr-3" style="font-size: 28px; width: 28px; height: 28px;">pie_chart</mat-icon>
+            <span *ngIf="!isCollapsed" class="font-medium text-sm flex-1 text-left">Relatórios</span>
+            <mat-icon *ngIf="!isCollapsed" class="text-gray-400 text-sm transform transition-transform duration-200" [ngClass]="isRelatoriosOpen ? 'rotate-180' : ''">expand_more</mat-icon>
           </button>
 
-          <mat-menu #animals="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
-            <button mat-menu-item [matMenuTriggerFor]="vertebrates" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors">
-              <mat-icon class="text-gray-500">sync_alt</mat-icon> Movimentações
-            </button>
-          </mat-menu>
+          <div *ngIf="isRelatoriosOpen && !isCollapsed" class="mt-1 space-y-1 pl-4 mb-4 transform origin-top transition-all duration-300 animate-fade-in-up">
 
-          <mat-menu #vertebrates="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
-            <button mat-menu-item (click)="pesquisaMovimento()" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>point_of_sale</mat-icon> Movimento do Caixa</button>
-            <button mat-menu-item (click)="pesquisaCaixaServico()" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>receipt_long</mat-icon> Movimento por Serviço</button>
-            <button mat-menu-item (click)="resumoClasse('R')" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>class</mat-icon> Movimento por Classe</button>
-            <button mat-menu-item [matMenuTriggerFor]="fish" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>trending_up</mat-icon> Previsão Geral</button>
-            <button mat-menu-item [matMenuTriggerFor]="dividas" class="hover:text-amber-600 hover:bg-amber-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>warning</mat-icon> Consulta Dividas</button>
-            <button mat-menu-item (click)="resumoClasse('B')" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>insert_chart</mat-icon> Balancete Mensal</button>
-            <button mat-menu-item (click)="balanco()" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>multiline_chart</mat-icon> Balanço Anual</button>
-            <button mat-menu-item [matMenuTriggerFor]="Aluno" class="hover:text-green-600 hover:bg-green-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>people</mat-icon> Lista de Alunos</button>
-          </mat-menu>
+              <!-- Movimentações -->
+              <div class="px-2 pt-2 pb-1 text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Movimentações</div>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="pesquisaMovimento()"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">point_of_sale</mat-icon>Movimento do Caixa</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="pesquisaCaixaServico()"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">receipt_long</mat-icon>Movimento por Serviço</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="resumoClasse('R')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">class</mat-icon>Movimento por Classe</button>
 
-          <mat-menu #dividas="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
-            <button mat-menu-item (click)="pesquisaRelatorio()" class="hover:text-amber-600 hover:bg-amber-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>person_off</mat-icon> Alunos c/ Dívidas</button>
-            <button mat-menu-item (click)="pesquisaDividaTurma()" class="hover:text-amber-600 hover:bg-amber-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>group_off</mat-icon> Dívidas por Turma</button>
-            <button mat-menu-item (click)="cartaDevedor()" class="hover:text-red-600 hover:bg-red-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>mail</mat-icon> Nota de Cobrança</button>
-          </mat-menu>
+              <!-- Balanços -->
+              <div class="px-2 pt-3 pb-1 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Balanços e Previsões</div>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="resumoClasse('B')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">insert_chart</mat-icon>Balancete Mensal</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="balanco()"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">multiline_chart</mat-icon>Balanço Anual</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="demostrativo('P')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">co_present</mat-icon>Previsão Professores</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="demostrativo('S')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">support_agent</mat-icon>Previsão Secretaria</button>
 
-          <mat-menu #fish="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
-            <button mat-menu-item (click)="demostrativo('P')" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>co_present</mat-icon> Professores</button>
-            <button mat-menu-item (click)="demostrativo('S')" class="hover:text-blue-600 hover:bg-blue-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>support_agent</mat-icon> Secretaria</button>
-          </mat-menu>
+              <!-- Dívidas -->
+              <div class="px-2 pt-3 pb-1 text-[10px] font-bold text-amber-500/70 uppercase tracking-widest">Dívidas e Cobranças</div>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-amber-900/30 hover:text-amber-400 transition-colors text-sm" (click)="pesquisaRelatorio()"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">person_off</mat-icon>Alunos c/ Dívidas</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-amber-900/30 hover:text-amber-400 transition-colors text-sm" (click)="pesquisaDividaTurma()"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">group_off</mat-icon>Dívidas por Turma</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-red-900/30 hover:text-red-400 transition-colors text-sm" (click)="cartaDevedor()"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">mail</mat-icon>Nota de Cobrança</button>
 
-          <mat-menu #Aluno="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
-            <button mat-menu-item (click)="alunoMatriculados('1')" class="hover:text-green-600 hover:bg-green-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>check_circle</mat-icon> Matriculados</button>
-            <button mat-menu-item (click)="alunoMatriculados('2')" class="hover:text-green-600 hover:bg-green-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>verified</mat-icon> Confirmaram</button>
-            <button mat-menu-item (click)="alunoMatriculados('3')" class="hover:text-red-600 hover:bg-red-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>cancel</mat-icon> Não confirmaram</button>
-          </mat-menu>
+              <!-- Listas -->
+              <div class="px-2 pt-3 pb-1 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Listas de Alunos</div>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="alunoMatriculados('1')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">check_circle</mat-icon>Matriculados</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="alunoMatriculados('2')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">verified</mat-icon>Confirmaram</button>
+              <button class="w-full flex items-center py-1.5 px-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="alunoMatriculados('3')"><mat-icon class="mr-2 text-[22px] w-[22px] h-[22px]">cancel</mat-icon>Não Confirmaram</button>
+          </div>
         </div>
 
         <div *ngIf="perfil=='PROFESSOR' || perfil=='COORDENADOR' || perfil=='PEDAGOGIA'">
-          <div class="mt-4 mb-2 px-4 text-xs font-semibold text-gray-400 uppercase tracking-widest">Acadêmico</div>
-          
-          <button [matMenuTriggerFor]="Boletim" class="w-full flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-all duration-200 group">
-            <mat-icon class="text-gray-400 group-hover:text-indigo-500 mr-3">assignment</mat-icon>
-            <span class="font-medium text-sm flex-1 text-left">Boletim de notas</span>
-            <mat-icon class="text-gray-400 text-sm">chevron_right</mat-icon>
-          </button>
-          
-          <button [matMenuTriggerFor]="Pauta" class="w-full flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-all duration-200 group">
-            <mat-icon class="text-gray-400 group-hover:text-indigo-500 mr-3">fact_check</mat-icon>
-            <span class="font-medium text-sm flex-1 text-left">Pautas</span>
-            <mat-icon class="text-gray-400 text-sm">chevron_right</mat-icon>
-          </button>
-          
-          <button [matMenuTriggerFor]="PautasemNotas" class="w-full flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-all duration-200 group">
-            <mat-icon class="text-gray-400 group-hover:text-indigo-500 mr-3">rule_folder</mat-icon>
-            <span class="font-medium text-sm flex-1 text-left">Pautas sem notas</span>
-            <mat-icon class="text-gray-400 text-sm">chevron_right</mat-icon>
+          <div *ngIf="!isCollapsed" class="mt-4 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-widest">Acadêmico</div>
+
+          <button [matMenuTriggerFor]="Boletim" [ngClass]="isCollapsed ? 'w-full justify-center px-0' : 'w-[calc(100%-1rem)] px-4'" class=" flex items-center py-2 border-l-4 border-transparent text-sm hover:border-slate-500 hover:bg-slate-800 m-0 text-gray-300 rounded-none rounded-r-lg hover:bg-gray-800 hover:text-white transition-all duration-200 group">
+            <mat-icon class="text-gray-400 group-hover:text-white mr-3" style="font-size: 28px; width: 28px; height: 28px;">assignment</mat-icon>
+            <span *ngIf="!isCollapsed" class="font-medium text-sm flex-1 text-left whitespace-nowrap">Boletim de notas</span>
+            <mat-icon *ngIf="!isCollapsed" class="text-gray-400 text-sm">chevron_right</mat-icon>
           </button>
 
-          <mat-menu #Boletim="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
+          <button [matMenuTriggerFor]="Pauta" [ngClass]="isCollapsed ? 'w-full justify-center px-0' : 'w-[calc(100%-1rem)] px-4'" class=" flex items-center py-2 border-l-4 border-transparent text-sm hover:border-slate-500 hover:bg-slate-800 m-0 text-gray-300 rounded-none rounded-r-lg hover:bg-gray-800 hover:text-white transition-all duration-200 group">
+            <mat-icon class="text-gray-400 group-hover:text-white mr-3" style="font-size: 28px; width: 28px; height: 28px;">fact_check</mat-icon>
+            <span *ngIf="!isCollapsed" class="font-medium text-sm flex-1 text-left">Pautas</span>
+            <mat-icon *ngIf="!isCollapsed" class="text-gray-400 text-sm">chevron_right</mat-icon>
+          </button>
+
+          <button [matMenuTriggerFor]="PautasemNotas" [ngClass]="isCollapsed ? 'w-full justify-center px-0' : 'w-[calc(100%-1rem)] px-4'" class=" flex items-center py-2 border-l-4 border-transparent text-sm hover:border-slate-500 hover:bg-slate-800 m-0 text-gray-300 rounded-none rounded-r-lg hover:bg-gray-800 hover:text-white transition-all duration-200 group">
+            <mat-icon class="text-gray-400 group-hover:text-white mr-3" style="font-size: 28px; width: 28px; height: 28px;">rule_folder</mat-icon>
+            <span *ngIf="!isCollapsed" class="font-medium text-sm flex-1 text-left whitespace-nowrap">Pautas sem notas</span>
+            <mat-icon *ngIf="!isCollapsed" class="text-gray-400 text-sm">chevron_right</mat-icon>
+          </button>
+
+          <mat-menu #Boletim="matMenu" class="rounded-none rounded-r-lg shadow-lg border border-gray-100 py-2">
            <button mat-menu-item (click)="pesquisaMovimento()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>feed</mat-icon> Boletim Individual</button>
            <button mat-menu-item (click)="pesquisaCaixaServico()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>dynamic_feed</mat-icon> Boletim Trimestral</button>
           </mat-menu>
 
-          <mat-menu #Pauta="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
+          <mat-menu #Pauta="matMenu" class="rounded-none rounded-r-lg shadow-lg border border-gray-100 py-2">
             <button mat-menu-item (click)="pesquisaMovimento()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>list_alt</mat-icon> Mini Pauta</button>
             <button mat-menu-item (click)="pesquisaCaixaServico()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>toc</mat-icon> Pauta Trimestral</button>
             <button mat-menu-item (click)="pesquisaCaixaServico()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>fact_check</mat-icon> Pauta</button>
           </mat-menu>
 
-          <mat-menu #PautasemNotas="matMenu" class="rounded-xl shadow-lg border border-gray-100 py-2">
+          <mat-menu #PautasemNotas="matMenu" class="rounded-none rounded-r-lg shadow-lg border border-gray-100 py-2">
             <button mat-menu-item (click)="pesquisaMovimento()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>list_alt</mat-icon> Mini Pauta</button>
             <button mat-menu-item (click)="pesquisaCaixaServico()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>toc</mat-icon> Pauta Trimestral</button>
             <button mat-menu-item (click)="pesquisaCaixaServico()" class="hover:text-indigo-600 hover:bg-indigo-50 rounded-lg mx-2 text-sm font-medium transition-colors"><mat-icon>fact_check</mat-icon> Pauta</button>
@@ -198,25 +194,25 @@
 
         <!-- Documentos Pauta Collapsible -->
         <div class="mt-4">
-          <div class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Geral</div>
-          <button class="w-full flex items-center px-4 py-3 text-gray-600 rounded-xl hover:bg-teal-50 hover:text-teal-600 transition-all duration-200 group" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false">
-            <mat-icon class="text-gray-400 group-hover:text-teal-500 mr-3">folder_shared</mat-icon>
-            <span class="font-medium text-sm flex-1 text-left">Pautas (Gerais)</span>
-            <mat-icon class="text-gray-400 text-sm transform transition-transform duration-200 group-hover:translate-y-1">expand_more</mat-icon>
+          <div *ngIf="!isCollapsed" class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Geral</div>
+          <button [ngClass]="isCollapsed ? 'w-full justify-center px-0' : 'w-[calc(100%-1rem)] px-4'" class=" flex items-center py-2 border-l-4 border-transparent text-sm hover:border-slate-500 hover:bg-slate-800 m-0 text-gray-300 rounded-none rounded-r-lg hover:bg-gray-800 hover:text-white transition-all duration-200 group" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false">
+            <mat-icon class="text-gray-400 group-hover:text-white mr-3" style="font-size: 28px; width: 28px; height: 28px;">folder_shared</mat-icon>
+            <span *ngIf="!isCollapsed" class="font-medium text-sm flex-1 text-left whitespace-nowrap">Pautas (Gerais)</span>
+            <mat-icon *ngIf="!isCollapsed" class="text-gray-400 text-sm transform transition-transform duration-200" [ngClass]="isRelatoriosOpen ? 'rotate-180' : ''">expand_more</mat-icon>
           </button>
-          
+
           <div id="collapseOne" class="collapse mt-1 space-y-1 pl-4" aria-labelledby="headingOne" data-parent="#accordionExample">
-            <button class="w-full flex items-center px-4 py-2 text-gray-500 rounded-lg hover:bg-teal-50 hover:text-teal-600 transition-colors text-sm" (click)="miniPauta()"><mat-icon class="mr-2 text-[20px] w-[20px] h-[20px]">short_text</mat-icon>Mini Pauta</button>
-            <button class="w-full flex items-center px-4 py-2 text-gray-500 rounded-lg hover:bg-teal-50 hover:text-teal-600 transition-colors text-sm" (click)="miniPautaGeral()"><mat-icon class="mr-2 text-[20px] w-[20px] h-[20px]">view_timeline</mat-icon>Pauta Trimestral</button>
-            <button class="w-full flex items-center px-4 py-2 text-gray-500 rounded-lg hover:bg-teal-50 hover:text-teal-600 transition-colors text-sm" (click)="pauta()"><mat-icon class="mr-2 text-[20px] w-[20px] h-[20px]">table_chart</mat-icon>Pauta</button>
+            <button class="w-full flex items-center py-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="miniPauta()"><mat-icon class="mr-2 text-[28px] w-[28px] h-[28px]">short_text</mat-icon>Mini Pauta</button>
+            <button class="w-full flex items-center py-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="miniPautaGeral()"><mat-icon class="mr-2 text-[28px] w-[28px] h-[28px]">view_timeline</mat-icon>Pauta Trimestral</button>
+            <button class="w-full flex items-center py-2 text-gray-400 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm" (click)="pauta()"><mat-icon class="mr-2 text-[28px] w-[28px] h-[28px]">table_chart</mat-icon>Pauta</button>
           </div>
         </div>
 
       </div>
     </mat-sidenav>
 
-    <mat-sidenav-content class="bg-indigo-50/30 flex-1 overflow-x-hidden min-h-screen">
-      <div class="h-full p-4 md:p-8 animate-fade-in-up">
+    <mat-sidenav-content class="bg-indigo-50/30 flex-1 overflow-x-hidden min-h-screen transition-all duration-300 ease-in-out">
+      <div class="h-full p-4 md:p-8 animate-fade-in-up flex flex-col w-full">
         <router-outlet></router-outlet>
       </div>
     </mat-sidenav-content>

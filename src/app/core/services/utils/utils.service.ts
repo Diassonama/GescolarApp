@@ -4,7 +4,7 @@ import { environment } from '@env';
 import {Sexo} from '@core/models/sexo';
 import { Observable } from 'rxjs';
 
-import * as staticData from 'assets/static/local-data.json';
+import staticData from 'assets/static/local-data.json';
 import {Bairro} from '@core/models/bairro';
 import { HttpClient } from '@angular/common/http';
 import {TipoContacto, TipoDocumento, TipoAluno, Parametros, Meses, SituacaoMatricula, AnoLectivoActual, TipoPagamento , Banco, Curso , TaxType, TipoProduto, GrupoCxa} from '@core/models/index';
@@ -192,9 +192,10 @@ export class UtilsService {
   }
 
 
- /*  buscaTurno() {
+  buscaTurno() {
     return staticData.turno;
   }
+  /* 
   listaTipoMulta() {
     return staticData.tipoMulta;
   }

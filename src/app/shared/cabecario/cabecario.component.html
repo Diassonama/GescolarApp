@@ -3,10 +3,10 @@
   <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
     <div>
       <h4 class="text-2xl font-bold text-gray-800 flex items-center space-x-2">
-        <mat-icon class="text-indigo-600 mr-2" style="font-size: 28px; height: 28px; width: 28px;">folder_open</mat-icon> 
+        <mat-icon class="text-indigo-600 mr-2" style="font-size: 28px; height: 28px; width: 28px;">folder_open</mat-icon>
         <span>{{Titulo}}</span>
       </h4>
-      
+
       <breadcrumb #parent class="mt-1 block">
         <ol class="flex items-center space-x-2 text-sm text-gray-500 m-0 p-0 bg-transparent">
           <ng-template ngFor let-route [ngForOf]="parent.breadcrumbs">
@@ -15,7 +15,7 @@
               <mat-icon class="text-gray-400 mx-1" style="font-size: 16px; height: 16px; width: 16px;" *ngIf="!route.terminal">chevron_right</mat-icon>
             </li>
             <li *ngIf="route.terminal" class="text-gray-400 flex items-center">
-              <mat-icon class="text-gray-400 mx-1" style="font-size: 16px; height: 16px; width: 16px;">chevron_right</mat-icon> 
+              <mat-icon class="text-gray-400 mx-1" style="font-size: 16px; height: 16px; width: 16px;">chevron_right</mat-icon>
               Lista de {{ route.displayName }}
             </li>
           </ng-template>
@@ -25,12 +25,12 @@
 
     <!-- Actions (Search & Add Button) -->
     <div class="flex items-center gap-4 bg-white p-2 rounded-xl shadow-sm border border-gray-100">
-      
+
       <div class="relative">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
           <mat-icon class="text-gray-400" style="font-size: 20px;">search</mat-icon>
         </div>
-        <input #box (keyup)="EnviarTexto(box.value)" type="text" placeholder="Buscar na tabela..." 
+        <input #box (keyup)="EnviarTexto(box.value)" type="text" placeholder="Buscar na tabela..."
                class="block w-64 pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 hover:bg-white transition-colors outline-none text-gray-700" />
       </div>
 
