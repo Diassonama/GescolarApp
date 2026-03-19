@@ -370,16 +370,89 @@ mat-checkbox {
 
 }
 
- .pagination .page-item .page-link {
-  border-radius: 1 !important;
+/* Custom Pagination via Tailwind */
+.pagination {
+  @apply flex pl-0 list-none rounded items-center justify-center space-x-1 mt-4;
 }
 
- .pagination .page-link {
-  border-top-style: none !important;
-  border-bottom-style: none !important;
-  background-color: #f6f6f6 !important;
-  color: rgb(64, 65, 64) !important;
-  border-color: rgb(64, 65, 64);
+.pagination .page-item {
+  @apply mx-1;
+}
+
+.pagination .page-link {
+  @apply relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md transition-colors duration-200 outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 shadow-sm !important;
+}
+
+.pagination .page-item.active .page-link {
+  @apply z-10 bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700 !important;
+}
+
+.pagination .page-item.disabled .page-link {
+  @apply text-gray-400 bg-gray-50 cursor-not-allowed border-gray-200 hover:bg-gray-50 !important;
+}
+
+/* Modern Modals for CRUDs */
+.modal-content {
+  @apply border-0 shadow-2xl rounded-2xl overflow-hidden bg-white;
+}
+
+.modal-header {
+  @apply px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-white flex items-center justify-between;
+}
+
+.modal-header .modal-title {
+  @apply text-lg font-bold text-gray-800 m-0;
+}
+
+.modal-body {
+  @apply p-8 bg-gray-50 text-gray-700;
+}
+
+.modal-footer {
+  @apply px-6 py-4 border-t border-gray-100 bg-gray-50 flex items-center justify-end space-x-3 rounded-b-2xl;
+}
+
+/* Global Card Tweaks */
+.card {
+  @apply bg-white shadow-sm border border-gray-200 rounded-xl overflow-hidden mb-6;
+}
+.card-header {
+  @apply px-5 py-4 bg-gray-50 border-b border-gray-200 font-semibold text-gray-700;
+}
+.card-body {
+  @apply p-5;
+}
+
+/* Clean up Material Form Fields inside Modal */
+.modal-body mat-form-field {
+  @apply mb-2 w-full block;
+}
+
+/* Global Input Tweaks for CRUDs */
+.form-control, .custom-select {
+  @apply block w-full px-4 py-2 text-sm font-normal text-gray-700 bg-white bg-clip-padding border border-gray-300 rounded-lg transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-500/20 shadow-sm !important;
+}
+
+/* Fix Modal Backdrop for Modern Glass Effect */
+.modal-backdrop.show {
+  @apply bg-gray-900/40 backdrop-blur-sm opacity-100 !important;
+}
+
+/* Modernizing general Buttons */
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2 font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 !important;
+}
+.btn-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700 border-0 focus:ring-blue-500 shadow-sm !important;
+}
+.btn-success {
+  @apply bg-emerald-600 text-white hover:bg-emerald-700 border-0 focus:ring-emerald-500 shadow-sm !important;
+}
+.btn-danger {
+  @apply bg-red-500 text-white hover:bg-red-600 border-0 focus:ring-red-500 shadow-sm !important;
+}
+.btn-outline-dark {
+  @apply border border-gray-300 text-gray-700 hover:bg-gray-100 bg-white focus:ring-gray-500 shadow-sm !important;
 }
 titulo
 {
